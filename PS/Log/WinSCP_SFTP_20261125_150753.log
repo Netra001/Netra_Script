@@ -1,0 +1,164 @@
+. 2026-11-25 15:07:53.892 --------------------------------------------------------------------------
+. 2026-11-25 15:07:53.892 WinSCP Version 5.13.3 (Build 8565) (OS 10.0.26200 - Windows 10 Enterprise)
+. 2026-11-25 15:07:53.893 Configuration: E:\WinSCP_AWS\WinSCP.ini
+. 2026-11-25 15:07:53.894 Log level: Normal
+. 2026-11-25 15:07:53.894 Local account: NEWVISIONSOFT\netra.chettri
+. 2026-11-25 15:07:53.894 Working directory: F:\DEVOPs\Python\Netra_Script\PS
+. 2026-11-25 15:07:53.894 Process ID: 7388
+. 2026-11-25 15:07:53.894 Command-line: "E:\WinSCP_AWS\WinSCP.exe" /console /script="C:\Users\netra.chettri\AppData\Local\Temp\tmp9945.tmp" /log="F:\DEVOPs\Python\Netra_Script\PS\Log\WinSCP_SFTP_20261125_150753.log" 
+. 2026-11-25 15:07:53.907 Time zone: Current: GMT+5:30 (India Standard Time), No DST
+. 2026-11-25 15:07:53.907 Login time: 25 November 2026 15:07:53
+. 2026-11-25 15:07:53.907 --------------------------------------------------------------------------
+. 2026-11-25 15:07:53.907 Script: Retrospectively logging previous script records:
+> 2026-11-25 15:07:53.907 Script: option batch abort
+< 2026-11-25 15:07:53.907 Script: batch           abort     
+> 2026-11-25 15:07:53.907 Script: option confirm off
+< 2026-11-25 15:07:53.907 Script: confirm         off       
+> 2026-11-25 15:07:53.907 Script: open sftp://cmf2pod2prod_extnl:***@sfx2.gs.com:22/ -hostkey=*
+. 2026-11-25 15:07:53.907 --------------------------------------------------------------------------
+. 2026-11-25 15:07:53.907 Session name: cmf2pod2prod_extnl@sfx2.gs.com (Ad-Hoc site)
+. 2026-11-25 15:07:53.907 Host name: sfx2.gs.com (Port: 22)
+. 2026-11-25 15:07:53.907 User name: cmf2pod2prod_extnl (Password: Yes, Key file: No, Passphrase: No)
+. 2026-11-25 15:07:53.907 Tunnel: No
+. 2026-11-25 15:07:53.907 Transfer Protocol: SFTP
+. 2026-11-25 15:07:53.907 Ping type: Off, Ping interval: 30 sec; Timeout: 15 sec
+. 2026-11-25 15:07:53.907 Disable Nagle: No
+. 2026-11-25 15:07:53.907 Proxy: None
+. 2026-11-25 15:07:53.907 Send buffer: 262144
+. 2026-11-25 15:07:53.907 SSH protocol version: 2; Compression: No
+. 2026-11-25 15:07:53.907 Bypass authentication: No
+. 2026-11-25 15:07:53.907 Try agent: Yes; Agent forwarding: No; TIS/CryptoCard: No; KI: Yes; GSSAPI: Yes
+. 2026-11-25 15:07:53.907 GSSAPI: Forwarding: No; Libs: gssapi32,sspi,custom; Custom: 
+. 2026-11-25 15:07:53.907 Ciphers: aes,chacha20,blowfish,3des,WARN,arcfour,des; Ssh2DES: No
+. 2026-11-25 15:07:53.907 KEX: ecdh,dh-gex-sha1,dh-group14-sha1,rsa,WARN,dh-group1-sha1
+. 2026-11-25 15:07:53.907 SSH Bugs: Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto
+. 2026-11-25 15:07:53.907 Simple channel: Yes
+. 2026-11-25 15:07:53.907 Return code variable: Autodetect; Lookup user groups: Auto
+. 2026-11-25 15:07:53.907 Shell: default
+. 2026-11-25 15:07:53.907 EOL: LF, UTF: Auto
+. 2026-11-25 15:07:53.907 Clear aliases: Yes, Unset nat.vars: Yes, Resolve symlinks: Yes; Follow directory symlinks: No
+. 2026-11-25 15:07:53.907 LS: ls -la, Ign LS warn: Yes, Scp1 Comp: No
+. 2026-11-25 15:07:53.907 SFTP Bugs: Auto,Auto
+. 2026-11-25 15:07:53.907 SFTP Server: default
+. 2026-11-25 15:07:53.907 Local directory: default, Remote directory: home, Update: Yes, Cache: Yes
+. 2026-11-25 15:07:53.907 Cache directory changes: Yes, Permanent: Yes
+. 2026-11-25 15:07:53.907 Recycle bin: Delete to: No, Overwritten to: No, Bin path: 
+. 2026-11-25 15:07:53.907 DST mode: Unix
+. 2026-11-25 15:07:53.907 --------------------------------------------------------------------------
+. 2026-11-25 15:07:53.909 Looking up host "sfx2.gs.com" for SSH connection
+. 2026-11-25 15:07:53.949 Connecting to 204.4.178.123 port 22
+. 2026-11-25 15:07:54.197 We claim version: SSH-2.0-WinSCP_release_5.13.3
+. 2026-11-25 15:07:54.446 Server version: SSH-2.0-Go
+. 2026-11-25 15:07:54.446 Using SSH protocol version 2
+. 2026-11-25 15:07:54.447 Have a known host key of type ssh-ed25519
+. 2026-11-25 15:07:54.452 Doing ECDH key exchange with curve Curve25519 and hash SHA-256
+. 2026-11-25 15:07:55.436 Server also has ecdsa-sha2-nistp521/ssh-rsa host keys, but we don't know any of them
+. 2026-11-25 15:07:55.437 Host key fingerprint is:
+. 2026-11-25 15:07:55.437 ssh-ed25519 256 72:fa:79:eb:7a:0a:f4:2e:11:b5:18:5b:f4:f3:83:25 VCOH6d873KfSTxBL9+9QW/wRbJS1xihWzJjyChQ7+OQ=
+. 2026-11-25 15:07:55.438 Host key matches cached key
+. 2026-11-25 15:07:55.439 Initialised AES-256 SDCTR client->server encryption
+. 2026-11-25 15:07:55.439 Initialised HMAC-SHA-256 client->server MAC algorithm
+. 2026-11-25 15:07:55.439 Initialised AES-256 SDCTR server->client encryption
+. 2026-11-25 15:07:55.439 Initialised HMAC-SHA-256 server->client MAC algorithm
+! 2026-11-25 15:07:55.976 Using username "cmf2pod2prod_extnl".
+. 2026-11-25 15:07:56.223 Server offered these authentication methods: password,publickey
+. 2026-11-25 15:07:56.223 Prompt (password, "SSH password", <no instructions>, "&Password: ")
+. 2026-11-25 15:07:56.223 Using stored password.
+. 2026-11-25 15:07:56.223 Sent password
+. 2026-11-25 15:07:56.518 Access granted
+. 2026-11-25 15:07:56.518 Opening session as main channel
+. 2026-11-25 15:07:56.765 Opened main channel
+. 2026-11-25 15:07:57.300 Started a shell/command
+. 2026-11-25 15:07:57.300 --------------------------------------------------------------------------
+. 2026-11-25 15:07:57.300 Using SFTP protocol.
+. 2026-11-25 15:07:57.301 Doing startup conversation with host.
+> 2026-11-25 15:07:57.301 Type: SSH_FXP_INIT, Size: 5, Number: -1
+< 2026-11-25 15:07:57.548 Type: SSH_FXP_VERSION, Size: 95, Number: -1
+. 2026-11-25 15:07:57.548 SFTP version 3 negotiated.
+. 2026-11-25 15:07:57.548 Supports hardlink@openssh.com extension version "1"
+. 2026-11-25 15:07:57.548 Unknown server extension posix-rename@openssh.com="1"
+. 2026-11-25 15:07:57.548 Supports statvfs@openssh.com extension version "2"
+. 2026-11-25 15:07:57.548 We believe the server has signed timestamps bug
+. 2026-11-25 15:07:57.548 We will use UTF-8 strings until server sends an invalid UTF-8 string as with SFTP version 3 and older UTF-8 strings are not mandatory
+. 2026-11-25 15:07:57.548 Getting current directory name.
+. 2026-11-25 15:07:57.548 Getting real path for '.'
+> 2026-11-25 15:07:57.548 Type: SSH_FXP_REALPATH, Size: 10, Number: 16
+< 2026-11-25 15:07:57.796 Type: SSH_FXP_NAME, Size: 23, Number: 16
+. 2026-11-25 15:07:57.796 Real path is '/'
+. 2026-11-25 15:07:57.796 Startup conversation with host finished.
+< 2026-11-25 15:07:57.796 Script: Active session: [1] cmf2pod2prod_extnl@sfx2.gs.com
+> 2026-11-25 15:07:57.796 Script: cd "incoming1"
+. 2026-11-25 15:07:57.796 Cached directory change via "incoming1" to "/incoming1".
+. 2026-11-25 15:07:57.796 Getting current directory name.
+< 2026-11-25 15:07:57.797 Script: /incoming1
+> 2026-11-25 15:07:57.797 Script: put -nopreservetime -resumesupport=off "D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip"
+< 2026-11-25 15:07:57.797 Script: Using configured transfer settings different from factory defaults.
+. 2026-11-25 15:07:57.797 Copying 1 files/directories to remote directory "/incoming1" - total size: 1,995,941,895
+. 2026-11-25 15:07:57.797   PrTime: No; PrRO: No; Rght: rw-r--r--; PrR: No (No); FnCs: N; RIC: 0100; Resume: N (102400); CalcS: No; Mask: 
+. 2026-11-25 15:07:57.797   TM: B; ClAr: No; RemEOF: No; RemBOM: No; CPS: 0; NewerOnly: No; InclM: ; ResumeL: 0
+. 2026-11-25 15:07:57.797   AscM: *.*html; *.htm; *.txt; *.php; *.php3; *.cgi; *.c; *.cpp; *.h; *.pas; *.bas; *.tex; *.pl; *.js; .htaccess; *.xtml; *.css; *.cfg; *.ini; *.sh; *.xml
+. 2026-11-25 15:07:57.797 Getting real path for '/incoming1'
+> 2026-11-25 15:07:57.797 Type: SSH_FXP_REALPATH, Size: 19, Number: 272
+< 2026-11-25 15:07:58.044 Type: SSH_FXP_NAME, Size: 41, Number: 272
+. 2026-11-25 15:07:58.044 Real path is '/incoming1'
+. 2026-11-25 15:07:58.045 File: 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip' [2026-11-25T09:35:02.837Z] [1995941895]
+. 2026-11-25 15:07:58.045 Copying "D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip" to remote directory started.
+. 2026-11-25 15:07:58.045 Binary transfer mode selected.
+. 2026-11-25 15:07:58.046 Opening remote file.
+> 2026-11-25 15:07:58.046 Type: SSH_FXP_OPEN, Size: 74, Number: 515
+< 2026-11-25 15:07:58.292 Type: SSH_FXP_HANDLE, Size: 10, Number: 515
+> 2026-11-25 15:07:58.292 Type: SSH_FXP_WRITE, Size: 32764, Number: 1030
+. 2026-11-25 15:07:59.536 Increasing send buffer from 262144 to 524288
+. 2026-11-25 15:25:28.524 Initiating key re-exchange (too much data sent)
+. 2026-11-25 15:25:29.078 Doing ECDH key exchange with curve Curve25519 and hash SHA-256
+. 2026-11-25 15:25:29.662 Initialised AES-256 SDCTR client->server encryption
+. 2026-11-25 15:25:29.662 Initialised HMAC-SHA-256 client->server MAC algorithm
+. 2026-11-25 15:25:29.691 Initialised AES-256 SDCTR server->client encryption
+. 2026-11-25 15:25:29.691 Initialised HMAC-SHA-256 server->client MAC algorithm
+. 2026-11-25 15:40:23.909 121901 skipped SSH_FXP_WRITE, SSH_FXP_READ, SSH_FXP_DATA and SSH_FXP_STATUS packets.
+> 2026-11-25 15:40:23.909 Type: SSH_FXP_CLOSE, Size: 10, Number: 15606788
+< 2026-11-25 15:40:23.909 Type: SSH_FXP_STATUS, Size: 17, Number: 15602182
+< 2026-11-25 15:40:23.909 Status code: 0
+< 2026-11-25 15:40:23.939 Type: SSH_FXP_STATUS, Size: 17, Number: 15602438
+< 2026-11-25 15:40:23.939 Status code: 0
+< 2026-11-25 15:40:23.972 Type: SSH_FXP_STATUS, Size: 17, Number: 15602694
+< 2026-11-25 15:40:23.972 Status code: 0
+< 2026-11-25 15:40:24.039 Type: SSH_FXP_STATUS, Size: 17, Number: 15602950
+< 2026-11-25 15:40:24.039 Status code: 0
+< 2026-11-25 15:40:24.039 Type: SSH_FXP_STATUS, Size: 17, Number: 15603206
+< 2026-11-25 15:40:24.039 Status code: 0
+< 2026-11-25 15:40:24.082 Type: SSH_FXP_STATUS, Size: 17, Number: 15603462
+< 2026-11-25 15:40:24.082 Status code: 0
+< 2026-11-25 15:40:24.097 Type: SSH_FXP_STATUS, Size: 17, Number: 15603718
+< 2026-11-25 15:40:24.097 Status code: 0
+< 2026-11-25 15:40:24.144 Type: SSH_FXP_STATUS, Size: 17, Number: 15603974
+< 2026-11-25 15:40:24.144 Status code: 0
+< 2026-11-25 15:40:24.160 Type: SSH_FXP_STATUS, Size: 17, Number: 15604230
+< 2026-11-25 15:40:24.160 Status code: 0
+< 2026-11-25 15:40:24.175 Type: SSH_FXP_STATUS, Size: 17, Number: 15604486
+< 2026-11-25 15:40:24.175 Status code: 0
+< 2026-11-25 15:40:24.228 Type: SSH_FXP_STATUS, Size: 17, Number: 15604742
+< 2026-11-25 15:40:24.228 Status code: 0
+< 2026-11-25 15:40:24.286 Type: SSH_FXP_STATUS, Size: 17, Number: 15604998
+< 2026-11-25 15:40:24.286 Status code: 0
+< 2026-11-25 15:40:24.286 Type: SSH_FXP_STATUS, Size: 17, Number: 15605254
+< 2026-11-25 15:40:24.286 Status code: 0
+< 2026-11-25 15:40:24.339 Type: SSH_FXP_STATUS, Size: 17, Number: 15605510
+< 2026-11-25 15:40:24.339 Status code: 0
+< 2026-11-25 15:40:24.339 Type: SSH_FXP_STATUS, Size: 17, Number: 15605766
+< 2026-11-25 15:40:24.339 Status code: 0
+< 2026-11-25 15:40:24.380 Type: SSH_FXP_STATUS, Size: 17, Number: 15606022
+< 2026-11-25 15:40:24.380 Status code: 0
+< 2026-11-25 15:40:24.395 Type: SSH_FXP_STATUS, Size: 17, Number: 15606278
+< 2026-11-25 15:40:24.395 Status code: 0
+< 2026-11-25 15:40:24.429 Type: SSH_FXP_STATUS, Size: 17, Number: 15606534
+< 2026-11-25 15:40:24.429 Status code: 0
+< 2026-11-25 15:40:26.220 Type: SSH_FXP_STATUS, Size: 17, Number: 15606788
+< 2026-11-25 15:40:26.220 Status code: 0
+. 2026-11-25 15:40:26.220 Transfer done: 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip' => '/incoming1/CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip' [1995941895]
+. 2026-11-25 15:40:26.220 Copying finished: Transferred: 1,995,941,895, Elapsed: 0:32:28, CPS: 858,796/s
+> 2026-11-25 15:40:26.220 Script: exit
+. 2026-11-25 15:40:26.220 Script: Exit code: 0
+. 2026-11-25 15:40:26.220 Closing connection.
+. 2026-11-25 15:40:26.220 Sending special code: 12
+. 2026-11-25 15:40:26.220 Sent EOF message

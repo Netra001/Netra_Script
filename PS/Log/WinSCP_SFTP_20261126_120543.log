@@ -1,0 +1,111 @@
+. 2026-11-26 12:05:44.764 --------------------------------------------------------------------------
+. 2026-11-26 12:05:44.764 WinSCP Version 5.13.3 (Build 8565) (OS 10.0.26200 - Windows 10 Enterprise)
+. 2026-11-26 12:05:44.765 Configuration: D:\WinSCP\WinSCP.ini
+. 2026-11-26 12:05:44.765 Log level: Normal
+. 2026-11-26 12:05:44.765 Local account: NEWVISIONSOFT\netra.chettri
+. 2026-11-26 12:05:44.765 Working directory: F:\DEVOPs\Python\Netra_Script\PS
+. 2026-11-26 12:05:44.765 Process ID: 26660
+. 2026-11-26 12:05:44.766 Command-line: "D:\WinSCP\WinSCP.exe" /console=5.13.3 /consoleinstance=_34892_908 "/console" "/script=C:\Users\netra.chettri\AppData\Local\Temp\tmp2F5D.tmp" "/log=F:\DEVOPs\Python\Netra_Script\PS\Log\WinSCP_SFTP_20261126_120543.log" 
+. 2026-11-26 12:05:44.766 Time zone: Current: GMT+5:30 (India Standard Time), No DST
+. 2026-11-26 12:05:44.767 Login time: 26 November 2026 12:05:44
+. 2026-11-26 12:05:44.767 --------------------------------------------------------------------------
+. 2026-11-26 12:05:44.767 Script: Retrospectively logging previous script records:
+> 2026-11-26 12:05:44.767 Script: option batch abort
+< 2026-11-26 12:05:44.767 Script: batch           abort     
+> 2026-11-26 12:05:44.767 Script: option confirm off
+< 2026-11-26 12:05:44.767 Script: confirm         off       
+> 2026-11-26 12:05:44.767 Script: open sftp://cmf2pod2prod_extnl:***@sfx2.gs.com:22/ -hostkey=*
+. 2026-11-26 12:05:44.767 --------------------------------------------------------------------------
+. 2026-11-26 12:05:44.767 Session name: cmf2pod2prod_extnl@sfx2.gs.com (Ad-Hoc site)
+. 2026-11-26 12:05:44.767 Host name: sfx2.gs.com (Port: 22)
+. 2026-11-26 12:05:44.767 User name: cmf2pod2prod_extnl (Password: Yes, Key file: No, Passphrase: No)
+. 2026-11-26 12:05:44.767 Tunnel: No
+. 2026-11-26 12:05:44.767 Transfer Protocol: SFTP
+. 2026-11-26 12:05:44.767 Ping type: Off, Ping interval: 30 sec; Timeout: 15 sec
+. 2026-11-26 12:05:44.767 Disable Nagle: No
+. 2026-11-26 12:05:44.767 Proxy: None
+. 2026-11-26 12:05:44.767 Send buffer: 262144
+. 2026-11-26 12:05:44.767 SSH protocol version: 2; Compression: No
+. 2026-11-26 12:05:44.767 Bypass authentication: No
+. 2026-11-26 12:05:44.767 Try agent: Yes; Agent forwarding: No; TIS/CryptoCard: No; KI: Yes; GSSAPI: Yes
+. 2026-11-26 12:05:44.767 GSSAPI: Forwarding: No; Libs: gssapi32,sspi,custom; Custom: 
+. 2026-11-26 12:05:44.767 Ciphers: aes,chacha20,blowfish,3des,WARN,arcfour,des; Ssh2DES: No
+. 2026-11-26 12:05:44.767 KEX: ecdh,dh-gex-sha1,dh-group14-sha1,rsa,WARN,dh-group1-sha1
+. 2026-11-26 12:05:44.767 SSH Bugs: Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto
+. 2026-11-26 12:05:44.767 Simple channel: Yes
+. 2026-11-26 12:05:44.767 Return code variable: Autodetect; Lookup user groups: Auto
+. 2026-11-26 12:05:44.767 Shell: default
+. 2026-11-26 12:05:44.767 EOL: LF, UTF: Auto
+. 2026-11-26 12:05:44.767 Clear aliases: Yes, Unset nat.vars: Yes, Resolve symlinks: Yes; Follow directory symlinks: No
+. 2026-11-26 12:05:44.767 LS: ls -la, Ign LS warn: Yes, Scp1 Comp: No
+. 2026-11-26 12:05:44.767 SFTP Bugs: Auto,Auto
+. 2026-11-26 12:05:44.767 SFTP Server: default
+. 2026-11-26 12:05:44.767 Local directory: default, Remote directory: home, Update: Yes, Cache: Yes
+. 2026-11-26 12:05:44.767 Cache directory changes: Yes, Permanent: Yes
+. 2026-11-26 12:05:44.767 Recycle bin: Delete to: No, Overwritten to: No, Bin path: 
+. 2026-11-26 12:05:44.767 DST mode: Unix
+. 2026-11-26 12:05:44.767 --------------------------------------------------------------------------
+. 2026-11-26 12:05:44.768 Looking up host "sfx2.gs.com" for SSH connection
+. 2026-11-26 12:05:44.798 Connecting to 204.4.178.123 port 22
+. 2026-11-26 12:05:45.048 We claim version: SSH-2.0-WinSCP_release_5.13.3
+. 2026-11-26 12:05:45.299 Server version: SSH-2.0-Go
+. 2026-11-26 12:05:45.299 Using SSH protocol version 2
+. 2026-11-26 12:05:45.302 Have a known host key of type ssh-ed25519
+. 2026-11-26 12:05:45.327 Doing ECDH key exchange with curve Curve25519 and hash SHA-256
+. 2026-11-26 12:05:46.183 Server also has ecdsa-sha2-nistp521/ssh-rsa host keys, but we don't know any of them
+. 2026-11-26 12:05:46.184 Host key fingerprint is:
+. 2026-11-26 12:05:46.184 ssh-ed25519 256 72:fa:79:eb:7a:0a:f4:2e:11:b5:18:5b:f4:f3:83:25 VCOH6d873KfSTxBL9+9QW/wRbJS1xihWzJjyChQ7+OQ=
+. 2026-11-26 12:05:46.185 Host key matches cached key
+. 2026-11-26 12:05:46.186 Initialised AES-256 SDCTR client->server encryption
+. 2026-11-26 12:05:46.186 Initialised HMAC-SHA-256 client->server MAC algorithm
+. 2026-11-26 12:05:46.186 Initialised AES-256 SDCTR server->client encryption
+. 2026-11-26 12:05:46.186 Initialised HMAC-SHA-256 server->client MAC algorithm
+! 2026-11-26 12:05:46.726 Using username "cmf2pod2prod_extnl".
+. 2026-11-26 12:05:46.975 Server offered these authentication methods: password,publickey
+. 2026-11-26 12:05:46.977 Prompt (password, "SSH password", <no instructions>, "&Password: ")
+. 2026-11-26 12:05:46.977 Using stored password.
+. 2026-11-26 12:05:46.978 Sent password
+. 2026-11-26 12:05:47.244 Access granted
+. 2026-11-26 12:05:47.244 Opening session as main channel
+. 2026-11-26 12:05:47.494 Opened main channel
+. 2026-11-26 12:05:48.034 Started a shell/command
+. 2026-11-26 12:05:48.035 --------------------------------------------------------------------------
+. 2026-11-26 12:05:48.035 Using SFTP protocol.
+. 2026-11-26 12:05:48.040 Doing startup conversation with host.
+> 2026-11-26 12:05:48.041 Type: SSH_FXP_INIT, Size: 5, Number: -1
+< 2026-11-26 12:05:48.291 Type: SSH_FXP_VERSION, Size: 95, Number: -1
+. 2026-11-26 12:05:48.291 SFTP version 3 negotiated.
+. 2026-11-26 12:05:48.291 Supports hardlink@openssh.com extension version "1"
+. 2026-11-26 12:05:48.291 Unknown server extension posix-rename@openssh.com="1"
+. 2026-11-26 12:05:48.291 Supports statvfs@openssh.com extension version "2"
+. 2026-11-26 12:05:48.292 We believe the server has signed timestamps bug
+. 2026-11-26 12:05:48.292 We will use UTF-8 strings until server sends an invalid UTF-8 string as with SFTP version 3 and older UTF-8 strings are not mandatory
+. 2026-11-26 12:05:48.292 Getting current directory name.
+. 2026-11-26 12:05:48.292 Getting real path for '.'
+> 2026-11-26 12:05:48.292 Type: SSH_FXP_REALPATH, Size: 10, Number: 16
+< 2026-11-26 12:05:48.542 Type: SSH_FXP_NAME, Size: 23, Number: 16
+. 2026-11-26 12:05:48.542 Real path is '/'
+. 2026-11-26 12:05:48.542 Startup conversation with host finished.
+< 2026-11-26 12:05:48.542 Script: Active session: [1] cmf2pod2prod_extnl@sfx2.gs.com
+> 2026-11-26 12:05:48.542 Script: cd "incoming1"
+. 2026-11-26 12:05:48.542 Cached directory change via "incoming1" to "/incoming1".
+. 2026-11-26 12:05:48.542 Getting current directory name.
+< 2026-11-26 12:05:48.544 Script: /incoming1
+> 2026-11-26 12:05:48.544 Script: put -nopreservetime -resumesupport=off "D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip"
+< 2026-11-26 12:05:48.544 Script: Using configured transfer settings different from factory defaults.
+. 2026-11-26 12:05:48.545 Copying 1 files/directories to remote directory "/incoming1" - total size: 1,995,941,895
+. 2026-11-26 12:05:48.545   PrTime: No; PrRO: No; Rght: rw-r--r--; PrR: No (No); FnCs: N; RIC: 0100; Resume: N (102400); CalcS: No; Mask: 
+. 2026-11-26 12:05:48.545   TM: B; ClAr: No; RemEOF: No; RemBOM: No; CPS: 0; NewerOnly: No; InclM: ; ResumeL: 0
+. 2026-11-26 12:05:48.545   AscM: *.*html; *.htm; *.txt; *.php; *.php3; *.cgi; *.c; *.cpp; *.h; *.pas; *.bas; *.tex; *.pl; *.js; .htaccess; *.xtml; *.css; *.cfg; *.ini; *.sh; *.xml
+. 2026-11-26 12:05:48.545 Getting real path for '/incoming1'
+> 2026-11-26 12:05:48.545 Type: SSH_FXP_REALPATH, Size: 19, Number: 272
+< 2026-11-26 12:05:48.794 Type: SSH_FXP_NAME, Size: 41, Number: 272
+. 2026-11-26 12:05:48.794 Real path is '/incoming1'
+. 2026-11-26 12:05:48.796 File: 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip' [2026-11-25T09:35:02.837Z] [1995941895]
+. 2026-11-26 12:05:48.798 Copying "D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip" to remote directory started.
+. 2026-11-26 12:05:48.798 Binary transfer mode selected.
+. 2026-11-26 12:05:48.798 Opening remote file.
+> 2026-11-26 12:05:48.799 Type: SSH_FXP_OPEN, Size: 74, Number: 515
+< 2026-11-26 12:05:49.049 Type: SSH_FXP_HANDLE, Size: 10, Number: 515
+> 2026-11-26 12:05:49.078 Type: SSH_FXP_WRITE, Size: 32764, Number: 1030
+. 2026-11-26 12:05:50.471 Increasing send buffer from 262144 to 524288

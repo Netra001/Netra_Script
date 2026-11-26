@@ -1,0 +1,594 @@
+2026-11-25 13:07:23 [INFO] - ==================================================================================
+2026-11-25 13:07:23 [INFO] - RMP Package Automation Script Started (Version 5.2)
+2026-11-25 13:07:23 [INFO] - User: NEWVISIONSOFT\netra.chettri | Machine: NCHETTRI | Start Time: 2026-11-25 13:07:23
+2026-11-25 13:07:23 [INFO] - Log file initialized at: F:\DEVOPs\Python\Netra_Script\PS\Log\Session_20261125_130723.txt
+2026-11-25 13:07:23 [INFO] - ==================================================================================
+2026-11-25 13:07:26 [INFO] - Operation Mode selected: 1
+2026-11-25 13:07:26 [INFO] - Beginning Mode 1: Package Verification.
+2026-11-25 13:07:26 [INFO] - Forcefully closing all SMB sessions and open files...
+2026-11-25 13:07:27 [INFO] - All SMB sessions and open files have been closed.
+2026-11-25 13:07:30 [STEP] - Step 0: Package type entered: 'full'
+2026-11-25 13:07:31 [INFO] - POD choice entered: '2'
+2026-11-25 13:07:31 [STEP] - POD selected: POD2
+2026-11-25 13:07:33 [INFO] - Environment choice entered: '8'
+2026-11-25 13:07:44 [STEP] - Step 1: Package name entered: CP7526_POD2-TRAIN_26.6.2_TO_26.8.3
+2026-11-25 13:07:44 [INFO] - Package name confirmed: 'CP7526_POD2-TRAIN_26.6.2_TO_26.8.3'. Log file active: F:\DEVOPs\Python\Netra_Script\PS\Log\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.txt
+2026-11-25 13:07:44 [STEP] - Environment selected: TRAIN
+2026-11-25 13:07:44 [INFO] - Package base directory: D:\Packages\COOKIE\POD2\TRAIN\
+2026-11-25 13:07:44 [INFO] - Source folder path: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3
+2026-11-25 13:07:44 [INFO] - Destination ZIP path: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-25 13:07:44 [STEP] - Package mode: FULL selected. Beginning execution.
+2026-11-25 13:07:46 [STEP] - Step 2: User prompt - Delete 'FileSplitterUtility' and 'IncomingOutgoingUtilities': y
+2026-11-25 13:07:46 [WARN] - Folder not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\FileSplitterUtility
+2026-11-25 13:07:47 [WARN] - Folder not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\IncomingOutgoingUtilities
+2026-11-25 13:07:49 [STEP] - Step 2/3: User prompt - ZIP package now: y
+2026-11-25 13:07:49 [STEP] - Starting 7-Zip compression: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3 -> D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-25 13:16:52 [INFO] - ZIP created (includes root folder): D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-25 13:16:52 [STEP] - Step 4: Checking ZIP file status for: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-25 13:16:52 [INFO] - ZIP file size: 2994573180 bytes
+2026-11-25 13:16:52 [STEP] - Step 5: Validating ZIP file integrity: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-25 13:16:52 [INFO] - ZIP validation passed: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-25 13:16:52 [STEP] - Step 6: Listing ZIP contents for: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-25 13:17:57 [INFO] - ZIP entries listed: 38468
+2026-11-25 13:18:03 [STEP] - Step 3: User prompt - Ensure subfolders inside KMS, PlatForm, CoreOps: y
+2026-11-25 13:18:04 [WARN] - Skipped creation: Consolidated_Package\DataBasePackage_KMS is not empty (1 items)
+2026-11-25 13:18:04 [WARN] - Skipped creation: Consolidated_Package\DataBasePackage_PlatForm is not empty (2 items)
+2026-11-25 13:18:04 [WARN] - Skipped creation: Consolidated_Package\DataBasePackage_CoreOps is not empty (2 items)
+2026-11-25 13:18:04 [WARN] - Skipped creation: Consolidated_Package\PostgreSQL_CoreOps is not empty (1 items)
+2026-11-25 13:18:07 [STEP] - Step 4: User prompt - Delete unwanted files/folders from package: y
+2026-11-25 13:18:07 [INFO] - Started deleting unwanted files
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\Delta_Changes
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\FileSplitterUtility
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\IncomingOutgoingUtilities
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\Scale_Startup
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\CoreCardServices\connectionStrings_Master.config
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\CoreCardServices\Web_Master.config
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\CoreCardServices\Web_WithValue.config
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\CoreCardServices\Log
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\Log
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\Web_Master.config
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\Web_WithValue.config
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\configuration\appSettings_Master.config
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\configuration\appSettings_WithValue.config
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\configuration\connectionStrings_Master.config
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\configuration\connectionStrings_WithValue.config
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\DBBWEB\Web_Master.config
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\Services\Web_Master.config
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\Services\CoreCardServicesGateway\Web_delta.config
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\Services\CoreCardServicesGateway\Web_Master.config
+2026-11-25 13:18:07 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\Services\CoreCardServicesGateway\Web_WithValue.config
+2026-11-25 13:18:08 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\CoreCredit
+2026-11-25 13:18:08 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit\Web_WithValue.config
+2026-11-25 13:18:08 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit\Log
+2026-11-25 13:18:08 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\ScaleService
+2026-11-25 13:18:08 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreAuth\Log
+2026-11-25 13:18:08 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreAuth\CoreAuthSetup_Full.bat
+2026-11-25 13:18:08 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreIssue\Log
+2026-11-25 13:18:08 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreIssue\OrigionalFileBackup
+2026-11-25 13:18:08 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreIssue\SetupCI_Full.bat
+2026-11-25 13:18:08 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreIssue\SetupCIPy_Full.ini
+2026-11-25 13:18:08 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\ReportDelivery\ReportDelivery\PDF_Kafka
+2026-11-25 13:18:16 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderFiles.zip - Response: y
+2026-11-25 13:18:16 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderFiles.zip
+2026-11-25 13:18:17 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderXlsFiles.zip - Response: y
+2026-11-25 13:18:17 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderXlsFiles.zip
+2026-11-25 13:18:18 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReleaseItem.zip - Response: y
+2026-11-25 13:18:18 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReleaseItem.zip
+2026-11-25 13:18:18 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\KMS.zip - Response: y
+2026-11-25 13:18:18 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\KMS.zip
+2026-11-25 13:18:19 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsAPIServer.zip - Response: y
+2026-11-25 13:18:19 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsAPIServer.zip
+2026-11-25 13:18:19 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsWebServer.zip - Response: y
+2026-11-25 13:18:19 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsWebServer.zip
+2026-11-25 13:18:20 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_CoreOps.zip - Response: y
+2026-11-25 13:18:20 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_CoreOps.zip
+2026-11-25 13:18:21 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PostgreSQL_CoreOps.zip - Response: y
+2026-11-25 13:18:21 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PostgreSQL_CoreOps.zip
+2026-11-25 13:18:21 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package_Delta_Merge.txt
+2026-11-25 13:18:21 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\TraceFiles\CoreIssue\Log
+2026-11-25 13:18:21 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\TraceFiles\CoreIssue\OrigionalFileBackup
+2026-11-25 13:18:21 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\TraceFiles\CoreAuth\Log
+2026-11-25 13:18:21 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\TraceFiles\CoreAuth\OrigionalFileBackup
+2026-11-25 13:18:21 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit\Web_Master.config
+2026-11-25 13:18:21 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit\Web_delta.config
+2026-11-25 13:18:21 [INFO] - Total items deleted: 8
+2026-11-25 13:18:21 [STEP] - Step 5: User prompt - ZIP each folder inside 'Consolidated_Package' to 'Package': y
+2026-11-25 13:19:02 [INFO] - Consolidated_Package contains 27 folders and 32003 files
+2026-11-25 13:19:02 [INFO] - Compressing folder 'BatchScripts' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts.zip'...
+2026-11-25 13:20:13 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts.zip
+2026-11-25 13:20:13 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts.zip
+2026-11-25 13:20:13 [INFO] - Compressing folder 'BatchScripts_Exception' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts_Exception.zip'...
+2026-11-25 13:20:28 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts_Exception => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts_Exception.zip
+2026-11-25 13:20:28 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts_Exception.zip
+2026-11-25 13:20:28 [INFO] - Compressing folder 'CC_Python' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CC_Python.zip'...
+
+
+==================== RUN: 2026-11-25 13:25:31 ====================
+
+2026-11-25 13:25:18 [INFO] - ==================================================================================
+2026-11-25 13:25:18 [INFO] - RMP Package Automation Script Started (Version 5.2)
+2026-11-25 13:25:18 [INFO] - User: NEWVISIONSOFT\netra.chettri | Machine: NCHETTRI | Start Time: 2026-11-25 13:25:18
+2026-11-25 13:25:18 [INFO] - Log file initialized at: F:\DEVOPs\Python\Netra_Script\PS\Log\Session_20261125_132518.txt
+2026-11-25 13:25:18 [INFO] - ==================================================================================
+2026-11-25 13:25:20 [INFO] - Operation Mode selected: 1
+2026-11-25 13:25:20 [INFO] - Beginning Mode 1: Package Verification.
+2026-11-25 13:25:20 [INFO] - Forcefully closing all SMB sessions and open files...
+2026-11-25 13:25:21 [INFO] - All SMB sessions and open files have been closed.
+2026-11-25 13:25:23 [STEP] - Step 0: Package type entered: 'full'
+2026-11-25 13:25:24 [INFO] - POD choice entered: '2'
+2026-11-25 13:25:24 [STEP] - POD selected: POD2
+2026-11-25 13:25:30 [INFO] - Environment choice entered: '8'
+2026-11-25 13:25:31 [STEP] - Step 1: Package name entered: CP7526_POD2-TRAIN_26.6.2_TO_26.8.3
+2026-11-25 13:25:31 [INFO] - Package name confirmed: 'CP7526_POD2-TRAIN_26.6.2_TO_26.8.3'. Log file active: F:\DEVOPs\Python\Netra_Script\PS\Log\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.txt
+2026-11-25 13:25:31 [STEP] - Environment selected: TRAIN
+2026-11-25 13:25:31 [INFO] - Package base directory: D:\Packages\COOKIE\POD2\TRAIN\
+2026-11-25 13:25:31 [INFO] - Source folder path: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3
+2026-11-25 13:25:31 [INFO] - Destination ZIP path: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-25 13:25:31 [STEP] - Package mode: FULL selected. Beginning execution.
+2026-11-25 13:25:33 [STEP] - Step 2: User prompt - Delete 'FileSplitterUtility' and 'IncomingOutgoingUtilities': y
+2026-11-25 13:25:34 [WARN] - Folder not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\FileSplitterUtility
+2026-11-25 13:25:34 [WARN] - Folder not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\IncomingOutgoingUtilities
+2026-11-25 13:25:35 [STEP] - Step 2/3: User prompt - ZIP package now: y
+2026-11-25 13:25:35 [INFO] - Deleted existing ZIP: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-25 13:25:35 [STEP] - Starting 7-Zip compression: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3 -> D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-25 13:33:24 [INFO] - ZIP created (includes root folder): D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-25 13:33:24 [STEP] - Step 4: Checking ZIP file status for: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-25 13:33:24 [INFO] - ZIP file size: 2766069808 bytes
+2026-11-25 13:33:24 [STEP] - Step 5: Validating ZIP file integrity: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-25 13:33:24 [INFO] - ZIP validation passed: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-25 13:33:24 [STEP] - Step 6: Listing ZIP contents for: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-25 13:34:10 [INFO] - ZIP entries listed: 38460
+2026-11-25 13:38:55 [STEP] - Step 3: User prompt - Ensure subfolders inside KMS, PlatForm, CoreOps: y
+2026-11-25 13:38:55 [WARN] - Skipped creation: Consolidated_Package\DataBasePackage_KMS is not empty (1 items)
+2026-11-25 13:38:55 [WARN] - Skipped creation: Consolidated_Package\DataBasePackage_PlatForm is not empty (2 items)
+2026-11-25 13:38:55 [WARN] - Skipped creation: Consolidated_Package\DataBasePackage_CoreOps is not empty (2 items)
+2026-11-25 13:38:55 [WARN] - Skipped creation: Consolidated_Package\PostgreSQL_CoreOps is not empty (1 items)
+2026-11-25 13:38:56 [STEP] - Step 4: User prompt - Delete unwanted files/folders from package: y
+2026-11-25 13:38:56 [INFO] - Started deleting unwanted files
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\Delta_Changes
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\FileSplitterUtility
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\IncomingOutgoingUtilities
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\Scale_Startup
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\CoreCardServices\connectionStrings_Master.config
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\CoreCardServices\Web_Master.config
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\CoreCardServices\Web_WithValue.config
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\CoreCardServices\Log
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\Log
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\Web_Master.config
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\Web_WithValue.config
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\configuration\appSettings_Master.config
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\configuration\appSettings_WithValue.config
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\configuration\connectionStrings_Master.config
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\configuration\connectionStrings_WithValue.config
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\DBBWEB\Web_Master.config
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\Services\Web_Master.config
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\Services\CoreCardServicesGateway\Web_delta.config
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\Services\CoreCardServicesGateway\Web_Master.config
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\Services\CoreCardServicesGateway\Web_WithValue.config
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\CoreCredit
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit\Web_WithValue.config
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit\Log
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\ScaleService
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreAuth\Log
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreAuth\CoreAuthSetup_Full.bat
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreIssue\Log
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreIssue\OrigionalFileBackup
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreIssue\SetupCI_Full.bat
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreIssue\SetupCIPy_Full.ini
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\ReportDelivery\ReportDelivery\PDF_Kafka
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderFiles.zip
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderXlsFiles.zip
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReleaseItem.zip
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\KMS.zip
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsAPIServer.zip
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsWebServer.zip
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_CoreOps.zip
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PostgreSQL_CoreOps.zip
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package_Delta_Merge.txt
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\TraceFiles\CoreIssue\Log
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\TraceFiles\CoreIssue\OrigionalFileBackup
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\TraceFiles\CoreAuth\Log
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\TraceFiles\CoreAuth\OrigionalFileBackup
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit\Web_Master.config
+2026-11-25 13:38:56 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit\Web_delta.config
+2026-11-25 13:38:56 [INFO] - No items were deleted.
+2026-11-25 13:38:57 [STEP] - Step 5: User prompt - ZIP each folder inside 'Consolidated_Package' to 'Package': y
+2026-11-25 13:39:01 [INFO] - Consolidated_Package contains 27 folders and 32003 files
+2026-11-25 13:39:01 [INFO] - Compressing folder 'BatchScripts' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts.zip'...
+2026-11-25 13:39:27 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts.zip
+2026-11-25 13:39:27 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts.zip
+2026-11-25 13:39:27 [INFO] - Compressing folder 'BatchScripts_Exception' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts_Exception.zip'...
+2026-11-25 13:39:33 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts_Exception => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts_Exception.zip
+2026-11-25 13:39:33 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts_Exception.zip
+2026-11-25 13:39:33 [INFO] - Compressing folder 'CC_Python' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CC_Python.zip'...
+2026-11-25 13:45:33 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CC_Python => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CC_Python.zip
+2026-11-25 13:45:35 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CC_Python.zip
+2026-11-25 13:45:35 [INFO] - Compressing folder 'CoreCredit' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreCredit.zip'...
+2026-11-25 13:45:57 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreCredit.zip
+2026-11-25 13:45:57 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreCredit.zip
+2026-11-25 13:45:57 [INFO] - Compressing folder 'CoreOpsAPIServer' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsAPIServer.zip'...
+2026-11-25 13:46:28 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreOpsAPIServer => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsAPIServer.zip
+2026-11-25 13:46:28 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsAPIServer.zip
+2026-11-25 13:46:28 [INFO] - Compressing folder 'CoreOpsWebServer' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsWebServer.zip'...
+2026-11-25 13:47:05 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreOpsWebServer => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsWebServer.zip
+2026-11-25 13:47:05 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsWebServer.zip
+2026-11-25 13:47:05 [INFO] - Compressing folder 'DataBasePackage_Core' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_Core.zip'...
+2026-11-25 13:47:10 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DataBasePackage_Core => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_Core.zip
+2026-11-25 13:47:11 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_Core.zip
+2026-11-25 13:47:11 [INFO] - Compressing folder 'DataBasePackage_CoreOps' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_CoreOps.zip'...
+2026-11-25 13:47:11 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DataBasePackage_CoreOps => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_CoreOps.zip
+2026-11-25 13:47:11 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_CoreOps.zip
+2026-11-25 13:47:11 [INFO] - Compressing folder 'DataBasePackage_KMS' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_KMS.zip'...
+2026-11-25 13:47:12 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DataBasePackage_KMS => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_KMS.zip
+2026-11-25 13:47:12 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_KMS.zip
+2026-11-25 13:47:12 [INFO] - Compressing folder 'DataBasePackage_PlatForm' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_PlatForm.zip'...
+2026-11-25 13:47:12 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DataBasePackage_PlatForm => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_PlatForm.zip
+2026-11-25 13:47:12 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_PlatForm.zip
+2026-11-25 13:47:12 [INFO] - Compressing folder 'DataBasePackage_Reporting' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_Reporting.zip'...
+2026-11-25 13:47:21 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DataBasePackage_Reporting => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_Reporting.zip
+2026-11-25 13:47:21 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_Reporting.zip
+2026-11-25 13:47:21 [INFO] - Compressing folder 'DB_Conversion' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DB_Conversion.zip'...
+2026-11-25 13:47:22 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DB_Conversion => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DB_Conversion.zip
+2026-11-25 13:47:22 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DB_Conversion.zip
+2026-11-25 13:47:22 [INFO] - Compressing folder 'DB_Index' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DB_Index.zip'...
+2026-11-25 13:47:22 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DB_Index => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DB_Index.zip
+2026-11-25 13:47:22 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DB_Index.zip
+2026-11-25 13:47:22 [INFO] - Compressing folder 'DSLs' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DSLs.zip'...
+2026-11-25 13:48:10 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DSLs => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DSLs.zip
+2026-11-25 13:48:10 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DSLs.zip
+2026-11-25 13:48:10 [INFO] - Compressing folder 'KMS' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\KMS.zip'...
+2026-11-25 13:48:16 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\KMS => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\KMS.zip
+2026-11-25 13:48:16 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\KMS.zip
+2026-11-25 13:48:16 [INFO] - Compressing folder 'PlaceHolderFiles' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderFiles.zip'...
+2026-11-25 13:48:17 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\PlaceHolderFiles => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderFiles.zip
+2026-11-25 13:48:17 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderFiles.zip
+2026-11-25 13:48:17 [INFO] - Compressing folder 'PlaceHolderXlsFiles' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderXlsFiles.zip'...
+2026-11-25 13:48:17 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\PlaceHolderXlsFiles => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderXlsFiles.zip
+2026-11-25 13:48:17 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderXlsFiles.zip
+2026-11-25 13:48:17 [INFO] - Compressing folder 'PlatformCode' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlatformCode.zip'...
+2026-11-25 13:48:55 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\PlatformCode => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlatformCode.zip
+2026-11-25 13:48:55 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlatformCode.zip
+2026-11-25 13:48:55 [INFO] - Compressing folder 'PostgreSQL_CoreOps' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PostgreSQL_CoreOps.zip'...
+2026-11-25 13:48:55 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\PostgreSQL_CoreOps => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PostgreSQL_CoreOps.zip
+2026-11-25 13:48:55 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PostgreSQL_CoreOps.zip
+2026-11-25 13:48:55 [INFO] - Compressing folder 'ReleaseItem' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReleaseItem.zip'...
+2026-11-25 13:48:55 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\ReleaseItem => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReleaseItem.zip
+2026-11-25 13:48:55 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReleaseItem.zip
+2026-11-25 13:48:55 [INFO] - Compressing folder 'ReportDelivery' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReportDelivery.zip'...
+2026-11-25 13:49:30 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\ReportDelivery => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReportDelivery.zip
+2026-11-25 13:49:30 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReportDelivery.zip
+2026-11-25 13:49:30 [INFO] - Compressing folder 'ReportServer' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReportServer.zip'...
+2026-11-25 13:50:11 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\ReportServer => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReportServer.zip
+2026-11-25 13:50:12 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReportServer.zip
+2026-11-25 13:50:12 [INFO] - Compressing folder 'SSIS' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\SSIS.zip'...
+2026-11-25 13:50:13 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\SSIS => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\SSIS.zip
+2026-11-25 13:50:13 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\SSIS.zip
+2026-11-25 13:50:13 [INFO] - Compressing folder 'TraceFiles' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\TraceFiles.zip'...
+2026-11-25 13:50:13 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\TraceFiles => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\TraceFiles.zip
+2026-11-25 13:50:13 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\TraceFiles.zip
+2026-11-25 13:50:13 [INFO] - Compressing folder 'Translate' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\Translate.zip'...
+2026-11-25 13:50:17 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\Translate => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\Translate.zip
+2026-11-25 13:50:17 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\Translate.zip
+2026-11-25 13:50:17 [INFO] - Compressing folder 'WCFServer' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\WCFServer.zip'...
+2026-11-25 13:51:04 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\WCFServer.zip
+2026-11-25 13:51:05 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\WCFServer.zip
+2026-11-25 13:51:05 [INFO] - Compressing folder 'WebServer' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\WebServer.zip'...
+2026-11-25 13:51:38 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\WebServer.zip
+2026-11-25 13:51:38 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\WebServer.zip
+2026-11-25 13:51:38 [INFO] - Package zip count: 37, total zipped files: 32003
+2026-11-25 13:51:38 [INFO] - All subfolders zipped from Consolidated_Package
+2026-11-25 14:50:57 [STEP] - Step 6: User prompt - Validate expected items in 'Package': y
+2026-11-25 14:50:57 [INFO] - Expected items file not found: D:\Packages\IMP\Cookie_items.txt
+2026-11-25 14:51:02 [STEP] - Step 8: User prompt - ZIP final 'Package' folder into 'Package.zip': y
+2026-11-25 14:51:02 [STEP] - Starting 7-Zip compression for 'Package' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package.zip' (Level: 1)
+2026-11-25 14:52:27 [INFO] - ZIP created successfully: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package.zip
+2026-11-25 14:52:27 [INFO] - ZIP validation passed for: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package.zip
+2026-11-25 14:52:50 [STEP] - Step 9: User prompt - Delete 'Consolidated_Package' and 'Package' folders: y
+2026-11-25 14:52:50 [INFO] - Attempting to delete folder: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package
+2026-11-25 14:55:34 [INFO] - Deleted folder: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package
+2026-11-25 14:55:34 [INFO] - Attempting to delete folder: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package
+2026-11-25 14:55:37 [INFO] - Deleted folder: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package
+2026-11-25 14:55:37 [STEP] - Step 10: User prompt - Generate checksum of Package.zip: 
+2026-11-25 14:55:37 [WARN] - User skipped checksum generation.
+2026-11-25 15:01:49 [STEP] - Step 11: User prompt - List All Files and Folders in Package Root: y
+2026-11-25 15:01:49 [INFO] - Listing all files and folders in D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3
+2026-11-25 15:01:49 [INFO] - Total items listed in D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3 7
+2026-11-25 15:01:49 [INFO] - Intent file found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\POD2_TRAIN_IntentFiles.zip
+2026-11-25 15:01:49 [INFO] - Release Notes file found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Release Notes RD CreditCloudStatementing-Plat-26.8.3.txt
+2026-11-25 15:01:49 [INFO] - Intent File and Release Notes verified. Proceeding with Step 12.
+2026-11-25 15:01:55 [STEP] - Step 12: User prompt - ZIP full 'CP7526_POD2-TRAIN_26.6.2_TO_26.8.3' folder: y
+2026-11-25 15:01:55 [STEP] - User confirmed to zip the full package folder: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3
+2026-11-25 15:01:55 [STEP] - Starting 7-Zip compression.
+2026-11-25 15:01:55 [INFO] - Source folder: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3
+2026-11-25 15:01:55 [INFO] - ZIP path: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip
+2026-11-25 15:05:09 [INFO] - ZIP created successfully using 7-Zip: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip
+2026-11-25 15:05:10 [INFO] - ZIP validation passed for: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip
+2026-11-25 15:05:10 [STEP] - Step 12 completed.
+2026-11-25 15:05:10 [STEP] - Step 13: SFTP upload step initiated for 'CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip'.
+2026-11-25 15:07:53 [INFO] - Connecting to sfx2.gs.com via SFTP to upload 'CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip' to 'incoming1'...
+2026-11-25 15:40:27 [INFO] - SUCCESS: Package 'CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip' uploaded to sftp://sfx2.gs.com/incoming1 successfully.
+2026-11-25 15:40:27 [INFO] - FULL Package script completed successfully. Log saved to: F:\DEVOPs\Python\Netra_Script\PS\Log\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.txt
+2026-11-25 15:40:27 [INFO] - Mode 1: Package Verification completed.
+
+
+==================== UPLOAD RUN: 2026-11-26 12:02:38 ====================
+
+2026-11-26 12:02:20 [INFO] - ==================================================================================
+2026-11-26 12:02:20 [INFO] - RMP Package Automation Script Started (Version 5.2)
+2026-11-26 12:02:20 [INFO] - User: NEWVISIONSOFT\netra.chettri | Machine: NCHETTRI | Start Time: 2026-11-26 12:02:20
+2026-11-26 12:02:20 [INFO] - Log file initialized at: F:\DEVOPs\Python\Netra_Script\PS\Log\Session_20261126_120220.txt
+2026-11-26 12:02:20 [INFO] - ==================================================================================
+2026-11-26 12:02:24 [INFO] - Operation Mode selected: 2
+2026-11-26 12:02:24 [INFO] - Beginning Mode 2: Direct Package Upload to SFTP.
+2026-11-26 12:02:27 [INFO] - POD choice entered: '2'
+2026-11-26 12:02:27 [STEP] - POD selected: POD2
+2026-11-26 12:02:29 [INFO] - Environment choice entered: '8'
+2026-11-26 12:02:29 [INFO] - Package base directory: D:\Packages\COOKIE\POD2\TRAIN\
+2026-11-26 12:02:38 [INFO] - Package confirmed: 'CP7526_POD2-TRAIN_26.6.2_TO_26.8.3'. Log file active: F:\DEVOPs\Python\Netra_Script\PS\Log\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.txt
+2026-11-26 12:02:38 [STEP] - Step 13: SFTP upload step initiated for 'CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip'.
+
+
+==================== UPLOAD RUN: 2026-11-26 12:05:28 ====================
+
+2026-11-26 12:05:00 [INFO] - ==================================================================================
+2026-11-26 12:05:00 [INFO] - RMP Package Automation Script Started (Version 5.2)
+2026-11-26 12:05:00 [INFO] - User: NEWVISIONSOFT\netra.chettri | Machine: NCHETTRI | Start Time: 2026-11-26 12:05:00
+2026-11-26 12:05:00 [INFO] - Log file initialized at: F:\DEVOPs\Python\Netra_Script\PS\Log\Session_20261126_120500.txt
+2026-11-26 12:05:00 [INFO] - ==================================================================================
+2026-11-26 12:05:02 [INFO] - Operation Mode selected: 2
+2026-11-26 12:05:02 [INFO] - Beginning Mode 2: Direct Package Upload to SFTP.
+2026-11-26 12:05:05 [INFO] - POD choice entered: '2'
+2026-11-26 12:05:05 [STEP] - POD selected: POD2
+2026-11-26 12:05:07 [INFO] - Environment choice entered: '8'
+2026-11-26 12:05:07 [INFO] - Package base directory: D:\Packages\COOKIE\POD2\TRAIN\
+2026-11-26 12:05:28 [INFO] - Package confirmed: 'CP7526_POD2-TRAIN_26.6.2_TO_26.8.3'. Log file active: F:\DEVOPs\Python\Netra_Script\PS\Log\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.txt
+2026-11-26 12:05:28 [STEP] - Step 13: SFTP upload step initiated for 'CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip'.
+2026-11-26 12:05:43 [INFO] - Connecting to sfx2.gs.com via SFTP to upload 'CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip' to 'incoming1'...
+
+
+==================== RUN: 2026-11-26 12:20:51 ====================
+
+2026-11-26 12:19:44 [INFO] - ==================================================================================
+2026-11-26 12:19:44 [INFO] - RMP Package Automation Script Started (Version 5.2)
+2026-11-26 12:19:44 [INFO] - User: NEWVISIONSOFT\netra.chettri | Machine: NCHETTRI | Start Time: 2026-11-26 12:19:44
+2026-11-26 12:19:44 [INFO] - Log file initialized at: F:\DEVOPs\Python\Netra_Script\PS\Log\Session_20261126_121944.txt
+2026-11-26 12:19:44 [INFO] - ==================================================================================
+2026-11-26 12:19:51 [INFO] - Operation Mode selected: 1
+2026-11-26 12:19:51 [INFO] - Beginning Mode 1: Package Verification.
+2026-11-26 12:19:51 [INFO] - Forcefully closing all SMB sessions and open files...
+2026-11-26 12:19:52 [INFO] - All SMB sessions and open files have been closed.
+2026-11-26 12:19:55 [STEP] - Step 0: Package type entered: 'full'
+2026-11-26 12:20:01 [INFO] - POD choice entered: '2'
+2026-11-26 12:20:01 [STEP] - POD selected: POD2
+2026-11-26 12:20:03 [INFO] - Environment choice entered: '8'
+2026-11-26 12:20:51 [STEP] - Step 1: Package name entered: CP7526_POD2-TRAIN_26.6.2_TO_26.8.3
+2026-11-26 12:20:51 [INFO] - Package name confirmed: 'CP7526_POD2-TRAIN_26.6.2_TO_26.8.3'. Log file active: F:\DEVOPs\Python\Netra_Script\PS\Log\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.txt
+2026-11-26 12:20:51 [STEP] - Environment selected: TRAIN
+2026-11-26 12:20:51 [INFO] - Package base directory: D:\Packages\COOKIE\POD2\TRAIN\
+2026-11-26 12:20:51 [INFO] - Source folder path: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3
+2026-11-26 12:20:51 [INFO] - Destination ZIP path: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-26 12:20:51 [STEP] - Package mode: FULL selected. Beginning execution.
+2026-11-26 12:20:53 [STEP] - Step 2: User prompt - Delete 'FileSplitterUtility' and 'IncomingOutgoingUtilities': y
+2026-11-26 12:20:53 [WARN] - Folder not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\FileSplitterUtility
+2026-11-26 12:20:53 [WARN] - Folder not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\IncomingOutgoingUtilities
+2026-11-26 12:20:58 [STEP] - Step 2/3: User prompt - ZIP package now: y
+2026-11-26 12:20:58 [STEP] - Starting 7-Zip compression: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3 -> D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-26 12:26:19 [INFO] - ZIP created (includes root folder): D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-26 12:26:19 [STEP] - Step 4: Checking ZIP file status for: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-26 12:26:19 [INFO] - ZIP file size: 2311255955 bytes
+2026-11-26 12:26:19 [STEP] - Step 5: Validating ZIP file integrity: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-26 12:26:19 [INFO] - ZIP validation passed: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-26 12:26:19 [STEP] - Step 6: Listing ZIP contents for: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3_RMP.zip
+2026-11-26 12:27:06 [INFO] - ZIP entries listed: 39206
+2026-11-26 12:27:39 [STEP] - Step 3: User prompt - Ensure subfolders inside KMS, PlatForm, CoreOps: y
+2026-11-26 12:27:39 [INFO] - Folder empty: Consolidated_Package\DataBasePackage_KMS
+2026-11-26 12:27:41 [INFO] - User prompt - Create '1' subfolder in 'Consolidated_Package\DataBasePackage_KMS': y
+2026-11-26 12:27:41 [INFO] - Created subfolder: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DataBasePackage_KMS\1 inside empty Consolidated_Package\DataBasePackage_KMS
+2026-11-26 12:27:41 [WARN] - Skipped creation: Consolidated_Package\DataBasePackage_PlatForm is not empty (2 items)
+2026-11-26 12:27:41 [WARN] - Skipped creation: Consolidated_Package\DataBasePackage_CoreOps is not empty (2 items)
+2026-11-26 12:27:41 [WARN] - Skipped creation: Consolidated_Package\PostgreSQL_CoreOps is not empty (1 items)
+2026-11-26 12:27:51 [STEP] - Step 4: User prompt - Delete unwanted files/folders from package: y
+2026-11-26 12:27:51 [INFO] - Started deleting unwanted files
+2026-11-26 12:27:51 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\Delta_Changes - Response: y
+2026-11-26 12:27:51 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\Delta_Changes
+2026-11-26 12:27:51 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\FileSplitterUtility
+2026-11-26 12:27:51 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\IncomingOutgoingUtilities
+2026-11-26 12:27:52 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\Scale_Startup - Response: y
+2026-11-26 12:27:52 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\Scale_Startup
+2026-11-26 12:27:53 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\CoreCardServices\connectionStrings_Master.config - Response: y
+2026-11-26 12:27:53 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\CoreCardServices\connectionStrings_Master.config
+2026-11-26 12:27:54 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\CoreCardServices\Web_Master.config - Response: y
+2026-11-26 12:27:54 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\CoreCardServices\Web_Master.config
+2026-11-26 12:27:54 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\CoreCardServices\Web_WithValue.config - Response: y
+2026-11-26 12:27:54 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\CoreCardServices\Web_WithValue.config
+2026-11-26 12:27:55 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\CoreCardServices\Log - Response: y
+2026-11-26 12:27:55 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\CoreCardServices\Log
+2026-11-26 12:27:56 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\Log - Response: y
+2026-11-26 12:27:56 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\Log
+2026-11-26 12:27:56 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\Web_Master.config - Response: y
+2026-11-26 12:27:56 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\Web_Master.config
+2026-11-26 12:27:57 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\Web_WithValue.config - Response: y
+2026-11-26 12:27:57 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\Web_WithValue.config
+2026-11-26 12:27:58 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\configuration\appSettings_Master.config - Response: y
+2026-11-26 12:27:58 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\configuration\appSettings_Master.config
+2026-11-26 12:27:58 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\configuration\appSettings_WithValue.config - Response: y
+2026-11-26 12:27:58 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\configuration\appSettings_WithValue.config
+2026-11-26 12:27:59 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\configuration\connectionStrings_Master.config - Response: y
+2026-11-26 12:27:59 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\configuration\connectionStrings_Master.config
+2026-11-26 12:28:00 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\configuration\connectionStrings_WithValue.config - Response: y
+2026-11-26 12:28:00 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer\WCF\configuration\connectionStrings_WithValue.config
+2026-11-26 12:28:00 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\DBBWEB\Web_Master.config - Response: y
+2026-11-26 12:28:00 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\DBBWEB\Web_Master.config
+2026-11-26 12:28:01 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\Services\Web_Master.config - Response: y
+2026-11-26 12:28:01 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\Services\Web_Master.config
+2026-11-26 12:28:02 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\Services\CoreCardServicesGateway\Web_delta.config - Response: y
+2026-11-26 12:28:02 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\Services\CoreCardServicesGateway\Web_delta.config
+2026-11-26 12:28:02 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\Services\CoreCardServicesGateway\Web_Master.config - Response: y
+2026-11-26 12:28:02 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\Services\CoreCardServicesGateway\Web_Master.config
+2026-11-26 12:28:03 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\Services\CoreCardServicesGateway\Web_WithValue.config - Response: y
+2026-11-26 12:28:03 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\Services\CoreCardServicesGateway\Web_WithValue.config
+2026-11-26 12:28:09 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\CoreCredit - Response: y
+2026-11-26 12:28:09 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\CoreCredit
+2026-11-26 12:28:12 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit\Web_WithValue.config - Response: y
+2026-11-26 12:28:12 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit\Web_WithValue.config
+2026-11-26 12:28:13 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit\Log - Response: y
+2026-11-26 12:28:13 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit\Log
+2026-11-26 12:28:14 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\ScaleService - Response: y
+2026-11-26 12:28:14 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer\ScaleService
+2026-11-26 12:28:14 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreAuth\Log - Response: y
+2026-11-26 12:28:14 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreAuth\Log
+2026-11-26 12:28:15 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreAuth\CoreAuthSetup_Full.bat - Response: y
+2026-11-26 12:28:15 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreAuth\CoreAuthSetup_Full.bat
+2026-11-26 12:28:16 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreIssue\Log - Response: y
+2026-11-26 12:28:16 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreIssue\Log
+2026-11-26 12:28:17 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreIssue\OrigionalFileBackup - Response: y
+2026-11-26 12:28:17 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreIssue\OrigionalFileBackup
+2026-11-26 12:28:17 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreIssue\SetupCI_Full.bat - Response: y
+2026-11-26 12:28:17 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreIssue\SetupCI_Full.bat
+2026-11-26 12:28:18 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreIssue\SetupCIPy_Full.ini - Response: y
+2026-11-26 12:28:18 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts\CoreIssue\SetupCIPy_Full.ini
+2026-11-26 12:28:19 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\ReportDelivery\ReportDelivery\PDF_Kafka - Response: y
+2026-11-26 12:28:19 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\ReportDelivery\ReportDelivery\PDF_Kafka
+2026-11-26 12:28:20 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderFiles.zip - Response: y
+2026-11-26 12:28:20 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderFiles.zip
+2026-11-26 12:28:23 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderXlsFiles.zip - Response: y
+2026-11-26 12:28:23 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderXlsFiles.zip
+2026-11-26 12:28:23 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReleaseItem.zip - Response: y
+2026-11-26 12:28:23 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReleaseItem.zip
+2026-11-26 12:28:23 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\KMS.zip
+2026-11-26 12:28:24 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsAPIServer.zip - Response: y
+2026-11-26 12:28:24 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsAPIServer.zip
+2026-11-26 12:28:25 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsWebServer.zip - Response: y
+2026-11-26 12:28:25 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsWebServer.zip
+2026-11-26 12:28:26 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_CoreOps.zip - Response: y
+2026-11-26 12:28:26 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_CoreOps.zip
+2026-11-26 12:28:27 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PostgreSQL_CoreOps.zip - Response: y
+2026-11-26 12:28:27 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PostgreSQL_CoreOps.zip
+2026-11-26 12:28:27 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package_Delta_Merge.txt - Response: y
+2026-11-26 12:28:27 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package_Delta_Merge.txt
+2026-11-26 12:28:27 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\TraceFiles\CoreIssue\Log
+2026-11-26 12:28:27 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\TraceFiles\CoreIssue\OrigionalFileBackup
+2026-11-26 12:28:27 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\TraceFiles\CoreAuth\Log
+2026-11-26 12:28:27 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\TraceFiles\CoreAuth\OrigionalFileBackup
+2026-11-26 12:28:29 [INFO] - User prompt - Delete D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit\Web_Master.config - Response: y
+2026-11-26 12:28:29 [INFO] - Deleted: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit\Web_Master.config
+2026-11-26 12:28:29 [WARN] - Not found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit\Web_delta.config
+2026-11-26 12:28:29 [INFO] - Total items deleted: 38
+2026-11-26 12:28:30 [STEP] - Step 5: User prompt - ZIP each folder inside 'Consolidated_Package' to 'Package': y
+2026-11-26 12:28:36 [INFO] - Consolidated_Package contains 27 folders and 32003 files
+2026-11-26 12:28:36 [INFO] - Compressing folder 'BatchScripts' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts.zip'...
+2026-11-26 12:28:50 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts.zip
+2026-11-26 12:28:50 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts.zip
+2026-11-26 12:28:50 [INFO] - Compressing folder 'BatchScripts_Exception' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts_Exception.zip'...
+2026-11-26 12:28:57 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\BatchScripts_Exception => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts_Exception.zip
+2026-11-26 12:28:57 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\BatchScripts_Exception.zip
+2026-11-26 12:28:57 [INFO] - Compressing folder 'CC_Python' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CC_Python.zip'...
+2026-11-26 12:35:09 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CC_Python => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CC_Python.zip
+2026-11-26 12:35:11 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CC_Python.zip
+2026-11-26 12:35:11 [INFO] - Compressing folder 'CoreCredit' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreCredit.zip'...
+2026-11-26 12:35:27 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreCredit => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreCredit.zip
+2026-11-26 12:35:27 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreCredit.zip
+2026-11-26 12:35:27 [INFO] - Compressing folder 'CoreOpsAPIServer' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsAPIServer.zip'...
+2026-11-26 12:35:41 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreOpsAPIServer => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsAPIServer.zip
+2026-11-26 12:35:41 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsAPIServer.zip
+2026-11-26 12:35:41 [INFO] - Compressing folder 'CoreOpsWebServer' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsWebServer.zip'...
+2026-11-26 12:36:07 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\CoreOpsWebServer => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsWebServer.zip
+2026-11-26 12:36:07 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\CoreOpsWebServer.zip
+2026-11-26 12:36:07 [INFO] - Compressing folder 'DataBasePackage_Core' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_Core.zip'...
+2026-11-26 12:36:11 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DataBasePackage_Core => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_Core.zip
+2026-11-26 12:36:11 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_Core.zip
+2026-11-26 12:36:11 [INFO] - Compressing folder 'DataBasePackage_CoreOps' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_CoreOps.zip'...
+2026-11-26 12:36:12 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DataBasePackage_CoreOps => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_CoreOps.zip
+2026-11-26 12:36:12 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_CoreOps.zip
+2026-11-26 12:36:12 [INFO] - Compressing folder 'DataBasePackage_KMS' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_KMS.zip'...
+2026-11-26 12:36:12 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DataBasePackage_KMS => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_KMS.zip
+2026-11-26 12:36:12 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_KMS.zip
+2026-11-26 12:36:12 [INFO] - Compressing folder 'DataBasePackage_PlatForm' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_PlatForm.zip'...
+2026-11-26 12:36:13 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DataBasePackage_PlatForm => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_PlatForm.zip
+2026-11-26 12:36:13 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_PlatForm.zip
+2026-11-26 12:36:13 [INFO] - Compressing folder 'DataBasePackage_Reporting' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_Reporting.zip'...
+2026-11-26 12:36:20 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DataBasePackage_Reporting => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_Reporting.zip
+2026-11-26 12:36:21 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DataBasePackage_Reporting.zip
+2026-11-26 12:36:21 [INFO] - Compressing folder 'DB_Conversion' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DB_Conversion.zip'...
+2026-11-26 12:36:21 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DB_Conversion => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DB_Conversion.zip
+2026-11-26 12:36:21 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DB_Conversion.zip
+2026-11-26 12:36:21 [INFO] - Compressing folder 'DB_Index' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DB_Index.zip'...
+2026-11-26 12:36:21 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DB_Index => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DB_Index.zip
+2026-11-26 12:36:21 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DB_Index.zip
+2026-11-26 12:36:21 [INFO] - Compressing folder 'DSLs' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DSLs.zip'...
+2026-11-26 12:36:52 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\DSLs => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DSLs.zip
+2026-11-26 12:36:52 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\DSLs.zip
+2026-11-26 12:36:52 [INFO] - Compressing folder 'KMS' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\KMS.zip'...
+2026-11-26 12:36:57 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\KMS => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\KMS.zip
+2026-11-26 12:36:57 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\KMS.zip
+2026-11-26 12:36:57 [INFO] - Compressing folder 'PlaceHolderFiles' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderFiles.zip'...
+2026-11-26 12:36:58 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\PlaceHolderFiles => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderFiles.zip
+2026-11-26 12:36:58 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderFiles.zip
+2026-11-26 12:36:58 [INFO] - Compressing folder 'PlaceHolderXlsFiles' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderXlsFiles.zip'...
+2026-11-26 12:36:58 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\PlaceHolderXlsFiles => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderXlsFiles.zip
+2026-11-26 12:36:58 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlaceHolderXlsFiles.zip
+2026-11-26 12:36:58 [INFO] - Compressing folder 'PlatformCode' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlatformCode.zip'...
+2026-11-26 12:37:31 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\PlatformCode => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlatformCode.zip
+2026-11-26 12:37:31 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PlatformCode.zip
+2026-11-26 12:37:31 [INFO] - Compressing folder 'PostgreSQL_CoreOps' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PostgreSQL_CoreOps.zip'...
+2026-11-26 12:37:31 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\PostgreSQL_CoreOps => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PostgreSQL_CoreOps.zip
+2026-11-26 12:37:31 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\PostgreSQL_CoreOps.zip
+2026-11-26 12:37:31 [INFO] - Compressing folder 'ReleaseItem' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReleaseItem.zip'...
+2026-11-26 12:37:31 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\ReleaseItem => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReleaseItem.zip
+2026-11-26 12:37:31 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReleaseItem.zip
+2026-11-26 12:37:31 [INFO] - Compressing folder 'ReportDelivery' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReportDelivery.zip'...
+2026-11-26 12:38:03 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\ReportDelivery => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReportDelivery.zip
+2026-11-26 12:38:04 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReportDelivery.zip
+2026-11-26 12:38:04 [INFO] - Compressing folder 'ReportServer' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReportServer.zip'...
+2026-11-26 12:38:39 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\ReportServer => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReportServer.zip
+2026-11-26 12:38:39 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\ReportServer.zip
+2026-11-26 12:38:39 [INFO] - Compressing folder 'SSIS' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\SSIS.zip'...
+2026-11-26 12:38:40 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\SSIS => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\SSIS.zip
+2026-11-26 12:38:40 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\SSIS.zip
+2026-11-26 12:38:40 [INFO] - Compressing folder 'TraceFiles' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\TraceFiles.zip'...
+2026-11-26 12:38:40 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\TraceFiles => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\TraceFiles.zip
+2026-11-26 12:38:40 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\TraceFiles.zip
+2026-11-26 12:38:40 [INFO] - Compressing folder 'Translate' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\Translate.zip'...
+2026-11-26 12:38:43 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\Translate => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\Translate.zip
+2026-11-26 12:38:43 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\Translate.zip
+2026-11-26 12:38:43 [INFO] - Compressing folder 'WCFServer' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\WCFServer.zip'...
+2026-11-26 12:39:29 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WCFServer => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\WCFServer.zip
+2026-11-26 12:39:29 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\WCFServer.zip
+2026-11-26 12:39:29 [INFO] - Compressing folder 'WebServer' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\WebServer.zip'...
+2026-11-26 12:40:11 [INFO] - Zipped: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package\WebServer => D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\WebServer.zip
+2026-11-26 12:40:11 [INFO] - ZIP validated: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package\WebServer.zip
+2026-11-26 12:40:11 [INFO] - Package zip count: 37, total zipped files: 32003
+2026-11-26 12:40:11 [INFO] - All subfolders zipped from Consolidated_Package
+2026-11-26 12:40:49 [STEP] - Step 6: User prompt - Validate expected items in 'Package': y
+2026-11-26 12:40:49 [INFO] - Expected items file not found: D:\Packages\IMP\Cookie_items.txt
+2026-11-26 12:40:54 [STEP] - Step 8: User prompt - ZIP final 'Package' folder into 'Package.zip': y
+2026-11-26 12:40:54 [STEP] - Starting 7-Zip compression for 'Package' into 'D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package.zip' (Level: 1)
+2026-11-26 12:43:06 [INFO] - ZIP created successfully: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package.zip
+2026-11-26 12:43:06 [INFO] - ZIP validation passed for: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package.zip
+2026-11-26 12:46:49 [STEP] - Step 9: User prompt - Delete 'Consolidated_Package' and 'Package' folders: y
+2026-11-26 12:46:49 [INFO] - Attempting to delete folder: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package
+2026-11-26 12:47:14 [INFO] - Deleted folder: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Consolidated_Package
+2026-11-26 12:47:14 [INFO] - Attempting to delete folder: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package
+2026-11-26 12:47:16 [INFO] - Deleted folder: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package
+2026-11-26 12:55:02 [STEP] - Step 10: User prompt - Generate checksum of Package.zip: y
+2026-11-26 12:55:02 [INFO] - Generating SHA256 hash of Package.zip: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Package.zip
+2026-11-26 12:55:13 [INFO] - SHA256 Hash computed: 226E95CF24306278AC67A018E40B14C16BF3C509B2F4E89F70C7EDF44386CFE7
+2026-11-26 12:55:13 [INFO] - Checksum generated and saved to D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\CCpackage_hash_20261126_125502.txt
+2026-11-26 12:55:54 [STEP] - Step 11: User prompt - List All Files and Folders in Package Root: y
+2026-11-26 12:55:54 [INFO] - Listing all files and folders in D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3
+2026-11-26 12:55:54 [INFO] - Total items listed in D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3 8
+2026-11-26 12:55:54 [INFO] - Intent file found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\POD2_TRAIN_IntentFiles.zip
+2026-11-26 12:55:54 [INFO] - Release Notes file found: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3\Release Notes RD CreditCloudStatementing-Plat-26.8.3.txt
+2026-11-26 12:55:54 [INFO] - Intent File and Release Notes verified. Proceeding with Step 12.
+2026-11-26 12:56:09 [STEP] - Step 12: User prompt - ZIP full 'CP7526_POD2-TRAIN_26.6.2_TO_26.8.3' folder: y
+2026-11-26 12:56:09 [STEP] - User confirmed to zip the full package folder: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3
+2026-11-26 12:56:09 [STEP] - Starting 7-Zip compression.
+2026-11-26 12:56:09 [INFO] - Source folder: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3
+2026-11-26 12:56:09 [INFO] - ZIP path: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip
+2026-11-26 12:57:18 [INFO] - ZIP created successfully using 7-Zip: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip
+2026-11-26 12:57:18 [INFO] - ZIP validation passed for: D:\Packages\COOKIE\POD2\TRAIN\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip
+2026-11-26 12:57:18 [STEP] - Step 12 completed.
+2026-11-26 12:57:19 [STEP] - Step 13: SFTP upload step initiated for 'CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.zip'.
+2026-11-26 13:00:30 [STEP] - Step 13: SFTP upload skipped (no password provided).
+2026-11-26 13:00:30 [INFO] - FULL Package script completed successfully. Log saved to: F:\DEVOPs\Python\Netra_Script\PS\Log\CP7526_POD2-TRAIN_26.6.2_TO_26.8.3.txt
+2026-11-26 13:00:30 [INFO] - Mode 1: Package Verification completed.
