@@ -395,11 +395,14 @@ $DropdownFilterScript = @"
     margin-left: 15px;
     font-weight: bold;
 }
-#processStatusTable {
+#processStatusTable,
+#processSummaryTable {
     border-collapse: collapse;
 }
 #processStatusTable th,
-#processStatusTable td {
+#processStatusTable td,
+#processSummaryTable th,
+#processSummaryTable td {
     white-space: nowrap;
 }
 </style>
@@ -819,7 +822,71 @@ $DropdownFilterScript = @"
 </script>
 "@
 
-$Outputreport = $Outputreport.Replace("</body>", "$DropdownFilterScript</body>")
+# =========================
+# PROCESS COUNT SUMMARY TABLE (BOTTOM)
+# =========================
+$SummaryGroups = $SortedResult |
+    Where-Object { $_.ProcessName -and $_.ProcessName -ne "No Tasks" } |
+    Group-Object -Property ServerType, ProcessName |
+    ForEach-Object {
+        $firstItem = $_.Group[0]
+        $runningCount = 0
+        $hasNotRunning = $false
+        foreach ($item in $_.Group) {
+            $pidVal = "$($item.ProcessId)".Trim()
+            $statusVal = "$($item.ProcessStatus)".Trim()
+            if ([string]::IsNullOrWhiteSpace($pidVal) -or $pidVal -in @("N/A", "NA") -or $statusVal -in @("Process Down", "Process Unhealthy")) {
+                $hasNotRunning = $true
+            } else {
+                $runningCount++
+            }
+        }
+        [PSCustomObject]@{
+            ServerType    = $firstItem.ServerType
+            ProcessName   = $firstItem.ProcessName
+            RunningCount  = $runningCount
+            TotalCount    = $_.Count
+            HasNotRunning = $hasNotRunning
+        }
+    } |
+    Sort-Object `
+        @{Expression = { if ($ServerTypeOrder.ContainsKey($_.ServerType)) { $ServerTypeOrder[$_.ServerType] } else { [int]::MaxValue } }}, `
+        @{Expression = { $_.ProcessName }}
+
+$SummaryRows = foreach ($row in $SummaryGroups) {
+    $stEsc = [System.Net.WebUtility]::HtmlEncode($row.ServerType)
+    $pnEsc = [System.Net.WebUtility]::HtmlEncode($row.ProcessName)
+    $rowBgAttr = if ($row.HasNotRunning) { ' bgcolor="LightSalmon"' } else { '' }
+    "<tr$rowBgAttr><td>$stEsc</td><td>$pnEsc</td><td>$($row.RunningCount)</td><td>$($row.TotalCount)</td></tr>"
+}
+
+$GrandRunningCount = ($SummaryGroups | Measure-Object -Property RunningCount -Sum).Sum
+if ($null -eq $GrandRunningCount) { $GrandRunningCount = 0 }
+
+$GrandTotalCount = ($SummaryGroups | Measure-Object -Property TotalCount -Sum).Sum
+if ($null -eq $GrandTotalCount) { $GrandTotalCount = 0 }
+
+$SummaryTableHtml = @"
+<br/>
+<h2 style='color: steelblue;'>Process Count Summary by Server Type</h2>
+<Table id='processSummaryTable' border=1 cellpadding=0 cellspacing=0>
+    <tr>
+        <th bgcolor=gray>Server Type</th>
+        <th bgcolor=gray>Process Name</th>
+        <th bgcolor=gray>Running Count</th>
+        <th bgcolor=gray>Total Count</th>
+    </tr>
+    $($SummaryRows -join "`n    ")
+    <tr bgcolor='#e9edf4' style='font-weight:bold;'>
+        <td>Total</td>
+        <td>All Processes</td>
+        <td>$GrandRunningCount</td>
+        <td>$GrandTotalCount</td>
+    </tr>
+</Table>
+"@
+
+$Outputreport = $Outputreport.Replace("</body>", "$SummaryTableHtml`r`n$DropdownFilterScript</body>")
 
 # File creation
 $ReportFileNamePrefix = "${Module}_Validation_"

@@ -16,30 +16,43 @@ $ShortRegion = 'e1'
 $ShortRegion = 'w2'
 }
 
-$AWSVarialbes = (aws ec2 describe-instances --query "Reservations[*].Instances[*].{AvailabilityZone:Placement.AvailabilityZone,IpAddress:PrivateIpAddress,Type:InstanceType,Name:Tags[?Key=='Name']|[0].Value,Status:State.Name,Environment:Tags[?Key=='environment']|[0].Value,Status:State.environment,Stack:Tags[?Key=='stack']|[0].Value,Status:State.stack,Attribution:Tags[?Key=='attribution']|[0].Value,Status:State.attribution}" --filters "Name=instance-state-name,Values=running" "Name=tag:Name,Values='$ThisServer'" "Name=availability-zone,Values='*'" --region $Region | ConvertFrom-Json)
+$AWSVarialbes = (aws ec2 describe-instances --query "Reservations[*].Instances[*].{AvailabilityZone:Placement.AvailabilityZone,IpAddress:PrivateIpAddress,Type:InstanceType,Name:Tags[?Key=='Name']|[0].Value,Status:State.Name,Environment:Tags[?Key=='environment']|[0].Value,Stack:Tags[?Key=='stack']|[0].Value,Attribution:Tags[?Key=='attribution']|[0].Value,Pod:Tags[?Key=='pod']|[0].Value,Tags:Tags}" --filters "Name=instance-state-name,Values=running" "Name=tag:Name,Values='$ThisServer'" "Name=availability-zone,Values='*'" --region $Region | ConvertFrom-Json) | Select-Object -First 1
 
-$EnvironmentName = $AWSVarialbes.Environment.ToLower()
+$rawEnv = if ($AWSVarialbes.Environment) { $AWSVarialbes.Environment } else { ($AWSVarialbes.Tags | Where-Object { $_.Key -ieq 'environment' } | Select-Object -First 1).Value }
+$EnvironmentName = if ($rawEnv) { $rawEnv.ToLower() } else { "" }
 $EnvironmentName
-$Environmentattributon = $AWSVarialbes.Attribution.ToLower()
+
+$rawAttr = if ($AWSVarialbes.Attribution) { $AWSVarialbes.Attribution } else { ($AWSVarialbes.Tags | Where-Object { $_.Key -ieq 'attribution' } | Select-Object -First 1).Value }
+$Environmentattributon = if ($rawAttr) { $rawAttr.ToLower() } else { "" }
 $Environmentattributon
-$EnvironmentStack = ($AWSVarialbes.Stack.ToLower())[0]
+
+$rawStack = if ($AWSVarialbes.Stack) { $AWSVarialbes.Stack } else { ($AWSVarialbes.Tags | Where-Object { $_.Key -ieq 'stack' } | Select-Object -First 1).Value }
+$EnvironmentStack = if ($rawStack) { ($rawStack.ToLower())[0] } else { "" }
 $EnvironmentStack
 
-if(($AWSVarialbes.Pod) -eq $NULL){
-if($Environmentattributon -eq "jazz"){
-$Environmentpod = $Environmentattributon
-}else{
-$S3bucketslist = $NULL
-$S3bucketslist = aws s3 ls
-if($S3bucketslist -match "corecard-pod2-$EnvironmentName-$Region-config-files") {$Environmentpod = "pod2"}
-elseif($S3bucketslist -match "corecard-pod4-$EnvironmentName-$Region-config-files") {$Environmentpod = "pod4"}
-elseif($S3bucketslist -match "corecard-pod5-$EnvironmentName-$Region-config-files") {$Environmentpod = "pod5"}
-elseif(($S3bucketslist -match "corecard-jazz-$EnvironmentName-$Region-config-files") -and ($Environmentattributon -eq "jazz")) {$Environmentpod = "jazz"}
+$ResolvedPodTag = if ($AWSVarialbes.Pod) { $AWSVarialbes.Pod } else { ($AWSVarialbes.Tags | Where-Object { $_.Key -ieq 'pod' } | Select-Object -First 1).Value }
+$Environmentpod = $null
+
+if ([string]::IsNullOrWhiteSpace($ResolvedPodTag)) {
+    if ($Environmentattributon -eq "jazz") {
+        $Environmentpod = $Environmentattributon
+    } else {
+        $S3bucketslist = (aws s3 ls) -join "`n"
+        if ($S3bucketslist -match "corecard-(pod\d+|jazz)-$EnvironmentName-$Region-config-files") { $Environmentpod = $matches[1] }
+        elseif ($S3bucketslist -match "corecard-pod1-$EnvironmentName-$Region-config-files") { $Environmentpod = "pod1" }
+        elseif ($S3bucketslist -match "corecard-pod2-$EnvironmentName-$Region-config-files") { $Environmentpod = "pod2" }
+        elseif ($S3bucketslist -match "corecard-pod3-$EnvironmentName-$Region-config-files") { $Environmentpod = "pod3" }
+        elseif ($S3bucketslist -match "corecard-pod4-$EnvironmentName-$Region-config-files") { $Environmentpod = "pod4" }
+        elseif ($S3bucketslist -match "corecard-pod5-$EnvironmentName-$Region-config-files") { $Environmentpod = "pod5" }
+        elseif (($S3bucketslist -match "corecard-jazz-$EnvironmentName-$Region-config-files") -and ($Environmentattributon -eq "jazz")) { $Environmentpod = "jazz" }
+    }
+} else {
+    $Environmentpod = $ResolvedPodTag.ToLower()
 }
 
+if ([string]::IsNullOrWhiteSpace($Environmentpod)) {
+    $Environmentpod = "unknown"
 }
-else{
-$Environmentpod = $AWSVarialbes.Pod.ToLower()}
 $Environmentpod
 
 $ServerList = ((aws ec2 describe-instances --query "Reservations[*].Instances[*].{AvailabilityZone:Placement.AvailabilityZone,IpAddress:PrivateIpAddress,Type:InstanceType,Name:Tags[?Key=='Name']|[0].Value,Status:State.Name}" --filters "Name=instance-state-name,Values=running" "Name=tag:Name,Values='*$ServerType$ShortRegion$EnvironmentName$EnvironmentStack*'" "Name=availability-zone,Values='*'" --region $Region | ConvertFrom-Json) | Select-Object @{n = "Name"; e = { $_.Name } }, @{n = "serial"; e = { [double]($_.Name -split "$EnvironmentName$EnvironmentStack")[1] } } | Sort-Object -Property serial).Name
@@ -73,32 +86,93 @@ class TrustAllCertsPolicy : System.Net.ICertificatePolicy {
 # AWS SECRET RETRIEVAL FOR REPORT URL CHECKS
 # ======================================================================
 $cred = $null
+$credCandidates = @()
 try {
     $domainEnv = $env:USERDOMAIN.ToUpper().Split('-')[-1]
     $envCandidate = if ($EnvironmentName) { $EnvironmentName.ToUpper() } else { $domainEnv }
-    $secretId = "$envCandidate/app-rw-secret"
-    $secretRaw = $null
-    try {
-        $secretRaw = Get-SECSecretValue -SecretId $secretId -ErrorAction Stop
-    } catch {
-        $secretId = "$domainEnv/app-rw-secret"
-        $secretRaw = Get-SECSecretValue -SecretId $secretId
+    $secretString = $null
+
+    foreach ($secIdTry in @("$envCandidate/app-rw-secret", "$domainEnv/app-rw-secret") | Select-Object -Unique) {
+        if ($secretString) { break }
+        try {
+            if (Get-Command Get-SECSecretValue -ErrorAction SilentlyContinue) {
+                $secParams = @{ SecretId = $secIdTry; ErrorAction = "Stop" }
+                if ($Region) { $secParams["Region"] = $Region }
+                $secretRaw = Get-SECSecretValue @secParams
+                if ($secretRaw.SecretString) { $secretString = $secretRaw.SecretString; break }
+            }
+        } catch {}
+
+        try {
+            $cliArgs = @("secretsmanager", "get-secret-value", "--secret-id", $secIdTry)
+            if ($Region) { $cliArgs += @("--region", $Region) }
+            $cliOut = (& aws @cliArgs 2>$null | ConvertFrom-Json)
+            if ($cliOut.SecretString) { $secretString = $cliOut.SecretString; break }
+        } catch {}
     }
-    $secretJson = $secretRaw.SecretString | ConvertFrom-Json
-    $cred = New-Object PSCredential ($secretJson.username, (ConvertTo-SecureString $secretJson.password -AsPlainText -Force))
+
+    if ($secretString) {
+        $secretJson = $secretString | ConvertFrom-Json
+        $rawUser = "$($secretJson.username)".Trim()
+        $secPass = ConvertTo-SecureString $secretJson.password -AsPlainText -Force
+
+        if ($rawUser) {
+            if ($rawUser -notmatch '[\\@]') {
+                $domainPrefixes = @()
+                if ($secretJson.domainNetBIOSName) { $domainPrefixes += "$($secretJson.domainNetBIOSName)".Trim() }
+                if ($secretJson.domain)            { $domainPrefixes += "$($secretJson.domain)".Trim() }
+                if ($env:USERDOMAIN -and ($env:USERDOMAIN -ine $env:COMPUTERNAME)) { $domainPrefixes += $env:USERDOMAIN.Trim() }
+
+                foreach ($dp in ($domainPrefixes | Where-Object { $_ } | Select-Object -Unique)) {
+                    $credCandidates += New-Object PSCredential ("$dp\$rawUser", $secPass)
+                }
+            }
+            $cred = New-Object PSCredential ($rawUser, $secPass)
+            $credCandidates += $cred
+        }
+    }
 } catch {
     Write-Host "Warning: Could not retrieve secret from AWS Secrets Manager: $($_.Exception.Message)" -ForegroundColor Yellow
+}
+
+function Invoke-ReportUrlProbe {
+    param(
+        [string]$Uri,
+        [System.Net.ICredentials]$NetCredentials
+    )
+
+    $req = [System.Net.HttpWebRequest]::Create($Uri)
+    $req.Method = "GET"
+    $req.Timeout = 10000
+    $req.ReadWriteTimeout = 10000
+    $req.PreAuthenticate = $true
+    $req.AllowAutoRedirect = $true
+    $req.Credentials = $NetCredentials
+    $resp = $null
+    try {
+        $resp = [System.Net.HttpWebResponse]$req.GetResponse()
+        return [int]$resp.StatusCode
+    }
+    finally {
+        if ($resp) { $resp.Close() }
+    }
 }
 
 function Test-ReportEndpoints {
     param(
         [string]$UrlString,
-        [PSCredential]$Credential
+        [PSCredential]$Credential,
+        [PSCredential[]]$CredentialCandidates
     )
     if (-not $UrlString) { return "No URLs configured" }
     $urls = $UrlString -split ';' | Where-Object { $_ }
     $expectedEndpoints = @("reportingservice.asmx", "ReportExecution2005.asmx")
     $urlErrors = @()
+
+    $allCreds = @()
+    if ($CredentialCandidates) { $allCreds += $CredentialCandidates }
+    if ($Credential -and ($allCreds -notcontains $Credential)) { $allCreds += $Credential }
+
     foreach ($u in $urls) {
         $uLower = $u.ToLower()
         $validEp = $false
@@ -109,15 +183,76 @@ function Test-ReportEndpoints {
             $urlErrors += "$u (Misspelled/Invalid Endpoint)"
             continue
         }
-        if ($Credential) {
+
+        $uriObj = [Uri]$u
+        $baseUri = [Uri]"$($uriObj.Scheme)://$($uriObj.Authority)/"
+        $passed = $false
+        $lastErr = $null
+
+        # 1. Try current Windows session credentials first (DefaultNetworkCredentials)
+        try {
+            $resp = Invoke-WebRequest -Uri $u -UseDefaultCredentials -UseBasicParsing -TimeoutSec 10 -ErrorAction Stop
+            if ($resp.StatusCode -eq 200) {
+                $passed = $true
+            } else {
+                $lastErr = "HTTP $($resp.StatusCode)"
+            }
+        } catch {
+            $lastErr = $_.Exception.Message
+        }
+
+        if (-not $passed) {
             try {
-                $resp = Invoke-WebRequest -Uri $u -Credential $Credential -UseBasicParsing -TimeoutSec 10
-                if ($resp.StatusCode -ne 200) { $urlErrors += "$u ($($resp.StatusCode))" }
+                $defCache = New-Object System.Net.CredentialCache
+                $defCache.Add($baseUri, "NTLM", [System.Net.CredentialCache]::DefaultNetworkCredentials)
+                $defCache.Add($baseUri, "Negotiate", [System.Net.CredentialCache]::DefaultNetworkCredentials)
+                $code = Invoke-ReportUrlProbe -Uri $u -NetCredentials $defCache
+                if ($code -eq 200) { $passed = $true }
             } catch {
-                $urlErrors += "$u (Error: $($_.Exception.Message))"
+                if (-not $lastErr) { $lastErr = $_.Exception.Message }
             }
         }
+
+        # 2. Try secret-based PSCredential candidates (DOMAIN\user + NTLM/Negotiate cache + Invoke-WebRequest)
+        if (-not $passed -and $allCreds.Count -gt 0) {
+            foreach ($c in $allCreds) {
+                if ($passed) { break }
+                try {
+                    $resp = Invoke-WebRequest -Uri $u -Credential $c -UseBasicParsing -TimeoutSec 10 -ErrorAction Stop
+                    if ($resp.StatusCode -eq 200) {
+                        $passed = $true
+                        break
+                    } else {
+                        $lastErr = "HTTP $($resp.StatusCode)"
+                    }
+                } catch {
+                    $lastErr = $_.Exception.Message
+                }
+
+                if (-not $passed) {
+                    try {
+                        $netCred = $c.GetNetworkCredential()
+                        $credCache = New-Object System.Net.CredentialCache
+                        $credCache.Add($baseUri, "NTLM", $netCred)
+                        $credCache.Add($baseUri, "Negotiate", $netCred)
+                        $credCache.Add($baseUri, "Basic", $netCred)
+                        $code = Invoke-ReportUrlProbe -Uri $u -NetCredentials $credCache
+                        if ($code -eq 200) {
+                            $passed = $true
+                            break
+                        }
+                    } catch {
+                        $lastErr = $_.Exception.Message
+                    }
+                }
+            }
+        }
+
+        if (-not $passed) {
+            $urlErrors += "$u (Error: $lastErr)"
+        }
     }
+
     if ($urlErrors.Count -gt 0) {
         return "Failed: " + ($urlErrors -join "; ")
     } else {
@@ -145,15 +280,7 @@ $MasterData = Invoke-Command -ComputerName $MasterHost -SessionOption $option -E
         $knownBcpPaths = @(
             "C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\bcp.exe",
             "C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\130\Tools\Binn\bcp.exe",
-            "C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\110\Tools\Binn\bcp.exe",
-            "C:\Program Files\Microsoft SQL Server\160\Tools\Binn\bcp.exe",
-            "C:\Program Files\Microsoft SQL Server\150\Tools\Binn\bcp.exe",
-            "C:\Program Files\Microsoft SQL Server\140\Tools\Binn\bcp.exe",
-            "C:\Program Files\Microsoft SQL Server\130\Tools\Binn\bcp.exe",
-            "C:\Program Files\Microsoft SQL Server\120\Tools\Binn\bcp.exe",
-            "C:\Program Files\Microsoft SQL Server\110\Tools\Binn\bcp.exe",
-            "C:\Program Files (x86)\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\bcp.exe",
-            "C:\Program Files (x86)\Microsoft SQL Server\Client SDK\ODBC\130\Tools\Binn\bcp.exe"
+            "C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\110\Tools\Binn\bcp.exe"
         )
         foreach ($kp in $knownBcpPaths) {
             if (Test-Path $kp) { $bcpExe = $kp; break }
@@ -309,7 +436,7 @@ $MasterData = Invoke-Command -ComputerName $MasterHost -SessionOption $option -E
     }
 }
 
-$MasterReportURLs = Test-ReportEndpoints -UrlString $MasterData.ReportURLsList -Credential $cred
+$MasterReportURLs = Test-ReportEndpoints -UrlString $MasterData.ReportURLsList -Credential $cred -CredentialCandidates $credCandidates
 
 # ======================================================================
 # EXPECTED VALUES
@@ -391,15 +518,7 @@ $Result += Invoke-Command -ComputerName $ServerList -SessionOption $option -Erro
         $knownBcpPaths = @(
             "C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\bcp.exe",
             "C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\130\Tools\Binn\bcp.exe",
-            "C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\110\Tools\Binn\bcp.exe",
-            "C:\Program Files\Microsoft SQL Server\160\Tools\Binn\bcp.exe",
-            "C:\Program Files\Microsoft SQL Server\150\Tools\Binn\bcp.exe",
-            "C:\Program Files\Microsoft SQL Server\140\Tools\Binn\bcp.exe",
-            "C:\Program Files\Microsoft SQL Server\130\Tools\Binn\bcp.exe",
-            "C:\Program Files\Microsoft SQL Server\120\Tools\Binn\bcp.exe",
-            "C:\Program Files\Microsoft SQL Server\110\Tools\Binn\bcp.exe",
-            "C:\Program Files (x86)\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\bcp.exe",
-            "C:\Program Files (x86)\Microsoft SQL Server\Client SDK\ODBC\130\Tools\Binn\bcp.exe"
+            "C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\110\Tools\Binn\bcp.exe"
         )
         foreach ($kp in $knownBcpPaths) {
             if (Test-Path $kp) { $bcpExe = $kp; break }
@@ -591,7 +710,7 @@ $Outputreport += "<Table border=1 cellpadding=0 cellspacing=0>
                  </TR>"
 
 Foreach($Entry in $Result){
-    $serverReportURLs = Test-ReportEndpoints -UrlString $Entry.ReportURLsList -Credential $cred
+    $serverReportURLs = Test-ReportEndpoints -UrlString $Entry.ReportURLsList -Credential $cred -CredentialCandidates $credCandidates
 
     # Cell-level highlighting (white if matching expected, LightSalmon/orange if mismatched)
     $pyCellColor = if ($Entry.PythonVer -eq $ExpectedPython) { "" } else { "bgcolor=LightSalmon" }
@@ -638,9 +757,14 @@ $Outputreport += "</Table></BODY></HTML>"
 # SAVE & UPLOAD REPORT TO S3
 # ======================================================================
 $ReportFileNamePrefix = $Module +"_Validation_"
+if (-not (Test-Path "C:\Temp")) { New-Item -Path "C:\Temp" -ItemType Directory -Force | Out-Null }
 $ReportFile = "C:\Temp\$ReportFileNamePrefix$(Get-Date -Format yyyy-MM-dd-hhmm).html"
 $Outputreport | Out-File "$ReportFile" -Encoding UTF8
-aws s3 cp $ReportFile "s3://corecard-$Environmentpod-$EnvironmentName-$Region-config-files/EnvironmentValidationReports/$ReportFileNamePrefix$(Get-Date -Format yyyy-MM-dd).html"
+if ($Environmentpod -and $Environmentpod -ne "unknown") {
+    aws s3 cp $ReportFile "s3://corecard-$Environmentpod-$EnvironmentName-$Region-config-files/EnvironmentValidationReports/$ReportFileNamePrefix$(Get-Date -Format yyyy-MM-dd).html"
+} else {
+    Write-Host "Skipping S3 upload because Environment POD could not be determined. Local report saved to: $ReportFile" -ForegroundColor Yellow
+}
 
 if($host.Name -eq "Windows PowerShell ISE Host"){Invoke-Item $ReportFile}
 
@@ -663,3 +787,5 @@ Clear-Variable Result -ErrorAction SilentlyContinue
 Clear-Variable Outputreport -ErrorAction SilentlyContinue
 Clear-Variable ReportFileNamePrefix -ErrorAction SilentlyContinue
 Clear-Variable ReportFile -ErrorAction SilentlyContinue
+Clear-Variable cred -ErrorAction SilentlyContinue
+Clear-Variable credCandidates -ErrorAction SilentlyContinue

@@ -33,9 +33,11 @@ if(($AWSVarialbes.Pod) -eq $NULL){
     if($Environmentattributon -eq "jazz"){
         $Environmentpod = $Environmentattributon
     }else{
-        $S3bucketslist = $NULL
-        $S3bucketslist = aws s3 ls
-        if($S3bucketslist -match "corecard-pod2-$EnvironmentName-$Region-config-files") {$Environmentpod = "pod2"}
+        $S3bucketslist = (aws s3 ls) -join "`n"
+        if($S3bucketslist -match "corecard-(pod\d+|jazz)-$EnvironmentName-$Region-config-files") {$Environmentpod = $matches[1]}
+        elseif($S3bucketslist -match "corecard-pod1-$EnvironmentName-$Region-config-files") {$Environmentpod = "pod1"}
+        elseif($S3bucketslist -match "corecard-pod2-$EnvironmentName-$Region-config-files") {$Environmentpod = "pod2"}
+        elseif($S3bucketslist -match "corecard-pod3-$EnvironmentName-$Region-config-files") {$Environmentpod = "pod3"}
         elseif($S3bucketslist -match "corecard-pod4-$EnvironmentName-$Region-config-files") {$Environmentpod = "pod4"}
         elseif($S3bucketslist -match "corecard-pod5-$EnvironmentName-$Region-config-files") {$Environmentpod = "pod5"}
         elseif(($S3bucketslist -match "corecard-jazz-$EnvironmentName-$Region-config-files") -and ($Environmentattributon -eq "jazz")) {$Environmentpod = "jazz"}
@@ -90,52 +92,65 @@ class TrustAllCertsPolicy : System.Net.ICertificatePolicy {
 # AWS SECRET RETRIEVAL FOR REPORT SERVER VALIDATION
 # ======================================================================
 $cred = $null
+$credCandidates = @()
 try {
     $domainEnv = $Domain.ToUpper().Split('-')[-1]
     $envCandidate = if ($EnvironmentName) { $EnvironmentName.ToUpper() } else { $domainEnv }
-    $secretId = "$envCandidate/app-rw-secret"
     $secretString = $null
 
-    try {
-        if (Get-Command Get-SECSecretValue -ErrorAction SilentlyContinue) {
-            $secretRaw = Get-SECSecretValue -SecretId $secretId -ErrorAction Stop
-            $secretString = $secretRaw.SecretString
-        }
-    } catch {
+    foreach ($secIdTry in @("$envCandidate/app-rw-secret", "$domainEnv/app-rw-secret") | Select-Object -Unique) {
+        if ($secretString) { break }
         try {
-            $secretId = "$domainEnv/app-rw-secret"
-            $secretRaw = Get-SECSecretValue -SecretId $secretId -ErrorAction Stop
-            $secretString = $secretRaw.SecretString
+            if (Get-Command Get-SECSecretValue -ErrorAction SilentlyContinue) {
+                $secParams = @{ SecretId = $secIdTry; ErrorAction = "Stop" }
+                if ($Region) { $secParams["Region"] = $Region }
+                $secretRaw = Get-SECSecretValue @secParams
+                if ($secretRaw.SecretString) { $secretString = $secretRaw.SecretString; break }
+            }
         } catch {}
-    }
 
-    if (-not $secretString) {
         try {
-            $secretId = "$envCandidate/app-rw-secret"
-            $cliOut = (aws secretsmanager get-secret-value --secret-id $secretId --region $Region 2>$null | ConvertFrom-Json)
-            if (-not $cliOut) {
-                $secretId = "$domainEnv/app-rw-secret"
-                $cliOut = (aws secretsmanager get-secret-value --secret-id $secretId --region $Region 2>$null | ConvertFrom-Json)
-            }
-            if ($cliOut.SecretString) {
-                $secretString = $cliOut.SecretString
-            }
+            $cliArgs = @("secretsmanager", "get-secret-value", "--secret-id", $secIdTry)
+            if ($Region) { $cliArgs += @("--region", $Region) }
+            $cliOut = (& aws @cliArgs 2>$null | ConvertFrom-Json)
+            if ($cliOut.SecretString) { $secretString = $cliOut.SecretString; break }
         } catch {}
     }
 
     if ($secretString) {
         $secretJson = $secretString | ConvertFrom-Json
-        $cred = New-Object PSCredential ($secretJson.username, (ConvertTo-SecureString $secretJson.password -AsPlainText -Force))
+        $rawUser = "$($secretJson.username)".Trim()
+        $secPass = ConvertTo-SecureString $secretJson.password -AsPlainText -Force
+        if ($rawUser) {
+            if ($rawUser -notmatch '[\\@]') {
+                $domainPrefixes = @()
+                if ($secretJson.domainNetBIOSName) { $domainPrefixes += "$($secretJson.domainNetBIOSName)".Trim() }
+                if ($secretJson.domain)            { $domainPrefixes += "$($secretJson.domain)".Trim() }
+                if ($Domain -and ($Domain -ine $env:COMPUTERNAME)) { $domainPrefixes += $Domain.Trim() }
+                foreach ($dp in ($domainPrefixes | Where-Object { $_ } | Select-Object -Unique)) {
+                    $credCandidates += New-Object PSCredential ("$dp\$rawUser", $secPass)
+                }
+            }
+            $cred = New-Object PSCredential ($rawUser, $secPass)
+            $credCandidates += $cred
+        }
     }
 } catch {
     Write-Host "Warning: Could not retrieve secret from AWS Secrets Manager: $($_.Exception.Message)" -ForegroundColor Yellow
+}
+
+$AuthPayload = [PSCustomObject]@{
+    PrimaryCred    = $cred
+    CredCandidates = @($credCandidates)
+    Region         = $Region
+    EnvName        = $EnvironmentName
 }
 
 # ======================================================================
 # REPORT SERVER VALIDATION SCRIPTBLOCK (Executed on Target Nodes)
 # ======================================================================
 $ValidationScriptBlock = {
-    param($RemoteCred)
+    param($RemoteAuth)
 
     $comp = hostname
     $domain = $env:USERDOMAIN
@@ -154,11 +169,17 @@ $ValidationScriptBlock = {
     if (-not $ip) { $ip = "127.0.0.1" }
 
     $reportUrl = "http://$ip/ReportServer"
-    $wsdlUrl = "$reportUrl/ReportService2010.asmx?wsdl"
 
-    # Use passed credential or attempt local retrieval
-    $localCred = $RemoteCred
-    if (-not $localCred) {
+    # Build ordered list of credentials (passed credentials + local Secrets Manager fallback)
+    $localCreds = @()
+    if ($RemoteAuth -is [PSCredential]) {
+        $localCreds += $RemoteAuth
+    } elseif ($RemoteAuth) {
+        if ($RemoteAuth.CredCandidates) { $localCreds += @($RemoteAuth.CredCandidates) }
+        if ($RemoteAuth.PrimaryCred -and ($localCreds -notcontains $RemoteAuth.PrimaryCred)) { $localCreds += $RemoteAuth.PrimaryCred }
+    }
+
+    if ($localCreds.Count -eq 0) {
         try {
             $domainEnv = $domain.ToUpper().Split('-')[-1]
             $secId = "$domainEnv/app-rw-secret"
@@ -166,110 +187,111 @@ $ValidationScriptBlock = {
                 $raw = Get-SECSecretValue -SecretId $secId -ErrorAction SilentlyContinue
                 if ($raw.SecretString) {
                     $json = $raw.SecretString | ConvertFrom-Json
-                    $localCred = New-Object PSCredential ($json.username, (ConvertTo-SecureString $json.password -AsPlainText -Force))
+                    $rawU = "$($json.username)".Trim()
+                    $secP = ConvertTo-SecureString $json.password -AsPlainText -Force
+                    if ($rawU -notmatch '[\\@]' -and $domain -and ($domain -ine $env:COMPUTERNAME)) {
+                        $localCreds += New-Object PSCredential ("$domain\$rawU", $secP)
+                    }
+                    $localCreds += New-Object PSCredential ($rawU, $secP)
                 }
             }
         } catch {}
     }
 
-    # ------------------------------------------------------------------
-    # 1. Report Server URL Accessibility & Content Check
-    # ------------------------------------------------------------------
-    $urlStatus = "Unknown"
-    $urlDetailedError = ""
+    # Candidate SSRS base URLs (tries private IP first, then localhost/hostname/HTTPS to bypass Windows Loopback Check)
+    $candidateBaseUrls = @(
+        "http://$ip/ReportServer",
+        "http://localhost/ReportServer",
+        "http://127.0.0.1/ReportServer",
+        "http://$comp/ReportServer",
+        "https://$ip/ReportServer",
+        "https://localhost/ReportServer",
+        "https://$comp/ReportServer"
+    ) | Select-Object -Unique
+
+    # Bypass system/IE HTTP proxy for internal SSRS checks
+    $prevDefaultProxy = [System.Net.WebRequest]::DefaultWebProxy
     try {
-        $webParams = @{
-            Uri             = $reportUrl
-            UseBasicParsing = $true
-            TimeoutSec      = 10
-        }
-        if ($localCred) {
-            $webParams["Credential"] = $localCred
-        } else {
-            $webParams["UseDefaultCredentials"] = $true
-        }
-        $resp = Invoke-WebRequest @webParams -ErrorAction Stop
-        $content = if ($resp.RawContent) { $resp.RawContent } else { $resp.Content }
-
-        if ($resp.StatusCode -eq 200 -and
-            $content -match "/ReportServer\s+-" -and
-            $content -match "CoreCreditReports" -and
-            $content -match "CoreIssueReports" -and
-            $content -match "Microsoft SQL Server Reporting Services Version") {
-            $urlStatus = "Accessible"
-        } elseif ($resp.StatusCode -eq 200) {
-            $urlStatus = "Content Mismatch"
-        } else {
-            $urlStatus = "HTTP $($resp.StatusCode)"
-        }
-    } catch {
-        $urlStatus = "URL Not Accessible"
-        $urlDetailedError = $_.Exception.Message
-    }
-
-    # ------------------------------------------------------------------
-    # 2 & 3. Folder & Security Site Setting Permissions Validation
-    # ------------------------------------------------------------------
-    $folderOverall = "Unknown"
-    $siteOverall = "Unknown"
-    $proxy = $null
+        [System.Net.WebRequest]::DefaultWebProxy = [System.Net.GlobalProxySelection]::GetEmptyWebProxy()
+    } catch {}
 
     try {
-        $dynNamespace = "SSRS_" + [System.Guid]::NewGuid().ToString("N")
-        if ($localCred) {
-            $proxy = New-WebServiceProxy -Uri $wsdlUrl -Namespace $dynNamespace -Credential $localCred -ErrorAction Stop
-        } else {
-            $proxy = New-WebServiceProxy -Uri $wsdlUrl -Namespace $dynNamespace -UseDefaultCredential -ErrorAction Stop
-        }
-    } catch {
-        $folderOverall = "Failed - Proxy Error: $($_.Exception.Message)"
-        $siteOverall   = "Failed - Proxy Error: $($_.Exception.Message)"
-    }
+        # ------------------------------------------------------------------
+        # 1. Report Server URL Accessibility & Content Check
+        # ------------------------------------------------------------------
+        $urlStatus = "Unknown"
+        $urlDetailedError = ""
+        $lastUrlErr = ""
+        $urlMatched = $false
 
-    $ExpectedFolderPermissions = @(
-        @{ ShortUser = "Administrators"; Roles = @("Content Manager") },
-        @{ ShortUser = "gmsa-web-svc$"; Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") },
-        @{ ShortUser = "gmsa-app-svc$"; Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") },
-        @{ ShortUser = "ccgs-app-rw";   Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") },
-        @{ ShortUser = "ccgs-sql-rw";   Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") },
-        @{ ShortUser = "ccgs-web-rw";   Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") },
-        @{ ShortUser = "ccgs-rpts-svc"; Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") }
-    )
+        foreach ($baseU in $candidateBaseUrls) {
+            if ($urlMatched) { break }
 
-    if ($proxy) {
-        # Check 2: Folder Policies ("/")
-        try {
-            $policies, [ref]$inherited = $null, $false
-            $policies = $proxy.GetPolicies("/", [ref]$inherited)
+            # Auth attempts: first current Windows credentials, then secret-based credentials
+            $authAttempts = @("DEFAULT")
+            foreach ($c in $localCreds) { $authAttempts += $c }
 
-            $missingFolderUsers = @()
-            foreach ($expected in $ExpectedFolderPermissions) {
-                $shortUser = $expected.ShortUser
-                $expectedRoles = $expected.Roles
-                $matchedPolicy = $policies | Where-Object { $_.GroupUserName -like "*$shortUser" }
+            foreach ($auth in $authAttempts) {
+                try {
+                    $webParams = @{
+                        Uri             = $baseU
+                        UseBasicParsing = $true
+                        TimeoutSec      = 10
+                        ErrorAction     = "Stop"
+                    }
+                    if ($auth -eq "DEFAULT") {
+                        $webParams["UseDefaultCredentials"] = $true
+                    } else {
+                        $webParams["Credential"] = $auth
+                    }
 
-                if (-not $matchedPolicy) {
-                    $missingFolderUsers += "$shortUser (User not found)"
-                    continue
-                }
+                    $resp = Invoke-WebRequest @webParams
+                    $content = if ($resp.RawContent) { $resp.RawContent } else { $resp.Content }
 
-                $actualRoles = $matchedPolicy.Roles | ForEach-Object { $_.Name }
-                $missingRoles = $expectedRoles | Where-Object { $_ -notin $actualRoles }
-                if ($missingRoles.Count -gt 0) {
-                    $missingFolderUsers += "$shortUser (Missing: $($missingRoles -join ', '))"
+                    if ($resp.StatusCode -eq 200 -and
+                        $content -match "/ReportServer\s+-" -and
+                        $content -match "CoreCreditReports" -and
+                        $content -match "CoreIssueReports" -and
+                        $content -match "Microsoft SQL Server Reporting Services Version") {
+                        $urlStatus = "Accessible"
+                        $urlMatched = $true
+                        break
+                    } elseif ($resp.StatusCode -eq 200) {
+                        $urlStatus = "Content Mismatch"
+                        $urlMatched = $true
+                        break
+                    } else {
+                        $lastUrlErr = "HTTP $($resp.StatusCode)"
+                    }
+                } catch {
+                    $lastUrlErr = $_.Exception.Message
                 }
             }
-
-            if ($missingFolderUsers.Count -gt 0) {
-                $folderOverall = "Failed - " + ($missingFolderUsers -join "; ")
-            } else {
-                $folderOverall = "Passed"
-            }
-        } catch {
-            $folderOverall = "Failed - $($_.Exception.Message)"
         }
 
-        # Check 3: Security Site Setting Permissions
+        if (-not $urlMatched) {
+            $urlStatus = "URL Not Accessible"
+            $urlDetailedError = $lastUrlErr
+        }
+
+        # ------------------------------------------------------------------
+        # 2 & 3. Folder & Security Site Setting Permissions Validation
+        # ------------------------------------------------------------------
+        $folderOverall = "Unknown"
+        $siteOverall = "Unknown"
+        $proxy = $null
+        $lastProxyErr = ""
+
+        $ExpectedFolderPermissions = @(
+            @{ ShortUser = "Administrators"; Roles = @("Content Manager") },
+            @{ ShortUser = "gmsa-web-svc$"; Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") },
+            @{ ShortUser = "gmsa-app-svc$"; Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") },
+            @{ ShortUser = "ccgs-app-rw";   Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") },
+            @{ ShortUser = "ccgs-sql-rw";   Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") },
+            @{ ShortUser = "ccgs-web-rw";   Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") },
+            @{ ShortUser = "ccgs-rpts-svc"; Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") }
+        )
+
         $ExpectedSitePermissions = @(
             @{ ShortUser = "Administrators"; Roles = @("System Administrator") },
             @{ ShortUser = "gmsa-web-svc$"; Roles = @("System Administrator", "System User") },
@@ -280,34 +302,101 @@ $ValidationScriptBlock = {
             @{ ShortUser = "ccgs-app-rw";   Roles = @("System Administrator", "System User") }
         )
 
-        try {
-            $systemPolicies = $proxy.GetSystemPolicies()
-            $missingSiteUsers = @()
-            foreach ($expected in $ExpectedSitePermissions) {
-                $shortUser = $expected.ShortUser
-                $expectedRoles = $expected.Roles
-                $matched = $systemPolicies | Where-Object { $_.GroupUserName -like "*$shortUser" }
+        foreach ($baseU in $candidateBaseUrls) {
+            if ($proxy) { break }
+            $wsdlCandidate = "$baseU/ReportService2010.asmx?wsdl"
 
-                if (-not $matched) {
-                    $missingSiteUsers += "$shortUser (User not found)"
-                    continue
-                }
+            $authAttempts = @("DEFAULT")
+            foreach ($c in $localCreds) { $authAttempts += $c }
 
-                $actualRoles = $matched.Roles | ForEach-Object { $_.Name }
-                $missingRoles = $expectedRoles | Where-Object { $_ -notin $actualRoles }
-                if ($missingRoles.Count -gt 0) {
-                    $missingSiteUsers += "$shortUser (Missing: $($missingRoles -join ', '))"
+            foreach ($auth in $authAttempts) {
+                try {
+                    $dynNamespace = "SSRS_" + [System.Guid]::NewGuid().ToString("N")
+                    if ($auth -eq "DEFAULT") {
+                        $candProxy = New-WebServiceProxy -Uri $wsdlCandidate -Namespace $dynNamespace -UseDefaultCredential -ErrorAction Stop
+                    } else {
+                        $candProxy = New-WebServiceProxy -Uri $wsdlCandidate -Namespace $dynNamespace -Credential $auth -ErrorAction Stop
+                    }
+                    $candProxy.Proxy = $null
+
+                    # Verify proxy can actually invoke SOAP calls (prevents 401 later during GetPolicies/GetSystemPolicies)
+                    $policies, [ref]$inherited = $null, $false
+                    $policies = $candProxy.GetPolicies("/", [ref]$inherited)
+                    $systemPolicies = $candProxy.GetSystemPolicies()
+
+                    $proxy = $candProxy
+                    break
+                } catch {
+                    $lastProxyErr = $_.Exception.Message
                 }
             }
-
-            if ($missingSiteUsers.Count -gt 0) {
-                $siteOverall = "Failed - " + ($missingSiteUsers -join "; ")
-            } else {
-                $siteOverall = "Passed"
-            }
-        } catch {
-            $siteOverall = "Failed - $($_.Exception.Message)"
         }
+
+        if (-not $proxy) {
+            $folderOverall = "Failed - Proxy Error: $lastProxyErr"
+            $siteOverall   = "Failed - Proxy Error: $lastProxyErr"
+        } else {
+            # Check 2: Folder Policies ("/")
+            try {
+                $missingFolderUsers = @()
+                foreach ($expected in $ExpectedFolderPermissions) {
+                    $shortUser = $expected.ShortUser
+                    $expectedRoles = $expected.Roles
+                    $matchedPolicy = $policies | Where-Object { $_.GroupUserName -like "*$shortUser" }
+
+                    if (-not $matchedPolicy) {
+                        $missingFolderUsers += "$shortUser (User not found)"
+                        continue
+                    }
+
+                    $actualRoles = $matchedPolicy.Roles | ForEach-Object { $_.Name }
+                    $missingRoles = $expectedRoles | Where-Object { $_ -notin $actualRoles }
+                    if ($missingRoles.Count -gt 0) {
+                        $missingFolderUsers += "$shortUser (Missing: $($missingRoles -join ', '))"
+                    }
+                }
+
+                if ($missingFolderUsers.Count -gt 0) {
+                    $folderOverall = "Failed - " + ($missingFolderUsers -join "; ")
+                } else {
+                    $folderOverall = "Passed"
+                }
+            } catch {
+                $folderOverall = "Failed - $($_.Exception.Message)"
+            }
+
+            # Check 3: Security Site Setting Permissions
+            try {
+                $missingSiteUsers = @()
+                foreach ($expected in $ExpectedSitePermissions) {
+                    $shortUser = $expected.ShortUser
+                    $expectedRoles = $expected.Roles
+                    $matched = $systemPolicies | Where-Object { $_.GroupUserName -like "*$shortUser" }
+
+                    if (-not $matched) {
+                        $missingSiteUsers += "$shortUser (User not found)"
+                        continue
+                    }
+
+                    $actualRoles = $matched.Roles | ForEach-Object { $_.Name }
+                    $missingRoles = $expectedRoles | Where-Object { $_ -notin $actualRoles }
+                    if ($missingRoles.Count -gt 0) {
+                        $missingSiteUsers += "$shortUser (Missing: $($missingRoles -join ', '))"
+                    }
+                }
+
+                if ($missingSiteUsers.Count -gt 0) {
+                    $siteOverall = "Failed - " + ($missingSiteUsers -join "; ")
+                } else {
+                    $siteOverall = "Passed"
+                }
+            } catch {
+                $siteOverall = "Failed - $($_.Exception.Message)"
+            }
+        }
+    }
+    finally {
+        try { [System.Net.WebRequest]::DefaultWebProxy = $prevDefaultProxy } catch {}
     }
 
     # ------------------------------------------------------------------
@@ -358,9 +447,9 @@ $ValidationScriptBlock = {
 $option = New-PSSessionOption -ProxyAccessType NoProxyServer -OpenTimeout 20000
 
 if ($MasterHost -eq $env:COMPUTERNAME) {
-    $MasterData = & $ValidationScriptBlock $cred
+    $MasterData = & $ValidationScriptBlock $AuthPayload
 } else {
-    $MasterData = Invoke-Command -ComputerName $MasterHost -SessionOption $option -ArgumentList $cred -ErrorAction inquire -ScriptBlock $ValidationScriptBlock
+    $MasterData = Invoke-Command -ComputerName $MasterHost -SessionOption $option -ArgumentList $AuthPayload -ErrorAction inquire -ScriptBlock $ValidationScriptBlock
 }
 
 # ======================================================================
@@ -418,9 +507,111 @@ $Result = @()
 $option = New-PSSessionOption -ProxyAccessType NoProxyServer
 
 if ($ServerList.Count -eq 1 -and $ServerList[0] -eq $env:COMPUTERNAME) {
-    $Result = @(& $ValidationScriptBlock $cred)
+    $Result = @(& $ValidationScriptBlock $AuthPayload)
 } else {
-    $Result = @(Invoke-Command -ComputerName $ServerList -SessionOption $option -ArgumentList $cred -ErrorAction inquire -ScriptBlock $ValidationScriptBlock)
+    $Result = @(Invoke-Command -ComputerName $ServerList -SessionOption $option -ArgumentList $AuthPayload -ErrorAction inquire -ScriptBlock $ValidationScriptBlock)
+}
+
+# Fallback: if remote node failed SSRS URL/Proxy check (e.g., WinRM double-hop or loopback), verify directly from controller
+$ExpectedFolderPermissionsCtrl = @(
+    @{ ShortUser = "Administrators"; Roles = @("Content Manager") },
+    @{ ShortUser = "gmsa-web-svc$"; Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") },
+    @{ ShortUser = "gmsa-app-svc$"; Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") },
+    @{ ShortUser = "ccgs-app-rw";   Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") },
+    @{ ShortUser = "ccgs-sql-rw";   Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") },
+    @{ ShortUser = "ccgs-web-rw";   Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") },
+    @{ ShortUser = "ccgs-rpts-svc"; Roles = @("Browser", "Content Manager", "My Reports", "Publisher", "Report Builder") }
+)
+$ExpectedSitePermissionsCtrl = @(
+    @{ ShortUser = "Administrators"; Roles = @("System Administrator") },
+    @{ ShortUser = "gmsa-web-svc$"; Roles = @("System Administrator", "System User") },
+    @{ ShortUser = "gmsa-app-svc$"; Roles = @("System Administrator", "System User") },
+    @{ ShortUser = "ccgs-web-rw";   Roles = @("System Administrator", "System User") },
+    @{ ShortUser = "ccgs-sql-rw";   Roles = @("System Administrator", "System User") },
+    @{ ShortUser = "ccgs-rpts-svc"; Roles = @("System Administrator", "System User") },
+    @{ ShortUser = "ccgs-app-rw";   Roles = @("System Administrator", "System User") }
+)
+
+foreach ($Entry in $Result) {
+    $needsUrlFallback   = ($Entry.URLStatus -ne "Accessible")
+    $needsProxyFallback = ($Entry.FolderOverall -like "Failed - Proxy Error*") -or ($Entry.SiteOverall -like "Failed - Proxy Error*")
+    if (-not ($needsUrlFallback -or $needsProxyFallback)) { continue }
+
+    $ctrlUrls = @("http://$($Entry.IPAddress)/ReportServer", "https://$($Entry.IPAddress)/ReportServer") | Where-Object { $_ -and $_ -notmatch 'http:///' }
+    $ctrlAuths = @("DEFAULT")
+    foreach ($c in $credCandidates) { $ctrlAuths += $c }
+
+    $prevCtrlProxy = [System.Net.WebRequest]::DefaultWebProxy
+    try {
+        [System.Net.WebRequest]::DefaultWebProxy = [System.Net.GlobalProxySelection]::GetEmptyWebProxy()
+
+        if ($needsUrlFallback) {
+            foreach ($uTry in $ctrlUrls) {
+                if ($Entry.URLStatus -eq "Accessible") { break }
+                foreach ($aTry in $ctrlAuths) {
+                    try {
+                        $wp = @{ Uri = $uTry; UseBasicParsing = $true; TimeoutSec = 10; ErrorAction = "Stop" }
+                        if ($aTry -eq "DEFAULT") { $wp["UseDefaultCredentials"] = $true } else { $wp["Credential"] = $aTry }
+                        $r = Invoke-WebRequest @wp
+                        $cnt = if ($r.RawContent) { $r.RawContent } else { $r.Content }
+                        if ($r.StatusCode -eq 200 -and $cnt -match "/ReportServer\s+-" -and $cnt -match "CoreCreditReports" -and $cnt -match "CoreIssueReports" -and $cnt -match "Microsoft SQL Server Reporting Services Version") {
+                            $Entry.URLStatus = "Accessible"
+                            break
+                        } elseif ($r.StatusCode -eq 200) {
+                            $Entry.URLStatus = "Content Mismatch"
+                            break
+                        }
+                    } catch {}
+                }
+            }
+        }
+
+        if ($needsProxyFallback) {
+            foreach ($uTry in $ctrlUrls) {
+                if (($Entry.FolderOverall -notlike "Failed - Proxy Error*") -and ($Entry.SiteOverall -notlike "Failed - Proxy Error*")) { break }
+                $wsdlTry = "$uTry/ReportService2010.asmx?wsdl"
+                foreach ($aTry in $ctrlAuths) {
+                    try {
+                        $ns = "SSRS_" + [System.Guid]::NewGuid().ToString("N")
+                        $px = if ($aTry -eq "DEFAULT") {
+                            New-WebServiceProxy -Uri $wsdlTry -Namespace $ns -UseDefaultCredential -ErrorAction Stop
+                        } else {
+                            New-WebServiceProxy -Uri $wsdlTry -Namespace $ns -Credential $aTry -ErrorAction Stop
+                        }
+                        $px.Proxy = $null
+
+                        $pols, [ref]$inh = $null, $false
+                        $pols = $px.GetPolicies("/", [ref]$inh)
+                        $sysPols = $px.GetSystemPolicies()
+
+                        $missF = @()
+                        foreach ($exp in $ExpectedFolderPermissionsCtrl) {
+                            $mp = $pols | Where-Object { $_.GroupUserName -like "*$($exp.ShortUser)" }
+                            if (-not $mp) { $missF += "$($exp.ShortUser) (User not found)"; continue }
+                            $ar = $mp.Roles | ForEach-Object { $_.Name }
+                            $mr = $exp.Roles | Where-Object { $_ -notin $ar }
+                            if ($mr.Count -gt 0) { $missF += "$($exp.ShortUser) (Missing: $($mr -join ', '))" }
+                        }
+                        $Entry.FolderOverall = if ($missF.Count -gt 0) { "Failed - " + ($missF -join "; ") } else { "Passed" }
+
+                        $missS = @()
+                        foreach ($exp in $ExpectedSitePermissionsCtrl) {
+                            $ms = $sysPols | Where-Object { $_.GroupUserName -like "*$($exp.ShortUser)" }
+                            if (-not $ms) { $missS += "$($exp.ShortUser) (User not found)"; continue }
+                            $ar = $ms.Roles | ForEach-Object { $_.Name }
+                            $mr = $exp.Roles | Where-Object { $_ -notin $ar }
+                            if ($mr.Count -gt 0) { $missS += "$($exp.ShortUser) (Missing: $($mr -join ', '))" }
+                        }
+                        $Entry.SiteOverall = if ($missS.Count -gt 0) { "Failed - " + ($missS -join "; ") } else { "Passed" }
+                        break
+                    } catch {}
+                }
+            }
+        }
+    }
+    finally {
+        try { [System.Net.WebRequest]::DefaultWebProxy = $prevCtrlProxy } catch {}
+    }
 }
 
 # ======================================================================
@@ -514,3 +705,6 @@ Clear-Variable Result -ErrorAction SilentlyContinue
 Clear-Variable Outputreport -ErrorAction SilentlyContinue
 Clear-Variable ReportFileNamePrefix -ErrorAction SilentlyContinue
 Clear-Variable ReportFile -ErrorAction SilentlyContinue
+Clear-Variable cred -ErrorAction SilentlyContinue
+Clear-Variable credCandidates -ErrorAction SilentlyContinue
+Clear-Variable AuthPayload -ErrorAction SilentlyContinue

@@ -1,4 +1,4 @@
-######################################################################################################################
+﻿######################################################################################################################
 # Config Operation | DEVELOPED BY::Utsav Tyagi
 # Version 4.3 | Updataion of NetworkManagementAPI in WCF and gmsa user Date: 22-July-2026 | Enhanced By Netra Chettri 
 #======================================================================================================================
@@ -247,16 +247,16 @@ $ServerTypesComboBox.CheckOnClick           = $True
 
 
 if($Environmentattributon -eq "cookie"){
-$PODsList = @("COOKIE-POD1", "COOKIE-POD2", "COOKIE-POD4")}
+$PODsList = @("COOKIE-POD2", "COOKIE-POD4")}
 else{$PODsList = @("POD3-JAZZ")}
 
 $StackList = @("Blue", "Green", "None")
 
 $OperationsList = @("Process Management", "Task Management", "IIS Management", "File Management" )
 
-$ProcessesList = @("DbbAppServer*","Rundbb*","DbbAppServer_CoreAuth*", "DbbAppServer_CoreIssue*", "DbbAppServer_Services*", "Rundbb_AccountParametersUpdates*", "Rundbb_AccountReinstate*", "Rundbb_ACHBHubCreatePIIRequest*", "Rundbb_ACHBHubSendPIIRequest*", "Rundbb_ACHCreatePIIRequest*", "Rundbb_ACHSendPIIRequest*", "Rundbb_AlertNotification*", "Rundbb_BatchNotification", "Rundbb_BatchNotification2", "Rundbb_CBRBHubCreatePIIRequest*", "Rundbb_CBRBHubSendPIIRequest*", "Rundbb_CBRCreatePIIRequest*", "Rundbb_CBRSendPIIRequest*", "Rundbb_CoreAuthAging*", "Rundbb_CoreAuthManualAdminMessage*", "Rundbb_CoreAuthRetryAlert*", "Rundbb_CoreIssueRetryAlert*", "Rundbb_DBPD*", "Rundbb_ETNP*", "Rundbb_MCSink*", "Rundbb_MCSource*", "Rundbb_MergeAccounts*", "Rundbb_MSMQ*", "Rundbb_RetailAuthJobs*", "Rundbb_RewardAutoRedeem*", "Rundbb_Rewardnotification*", "Rundbb_TNP*", "Rundbb_UpdateCall*","Rundbb_APJob*","Rundbb_PendingTxn*","Rundbb_RewardPromoDetails*","Rundbb_APIQueue*","Rundbb_CBRManualDF*","Rundbb_BulkCardFileValidator*","Rundbb_IPMSettlement*","Rundbb_BulkSOLDAPICall*","keyedhashpopulator*","Rundbb_BillPayPayment*","Rundbb_LockBox*","Rundbb_ThirdPartyAlerts*","Rundbb_ThirdPartyAlertsCBES*","Rundbb_AccountCreation*")
+$ProcessesList = @("DbbAppServer*","Rundbb*","DbbAppServer_CoreAuth*", "DbbAppServer_CoreIssue*", "DbbAppServer_Services*", "Rundbb_AccountParametersUpdates*", "Rundbb_AccountReinstate*", "Rundbb_ACHBHubCreatePIIRequest*", "Rundbb_ACHBHubSendPIIRequest*", "Rundbb_ACHCreatePIIRequest*", "Rundbb_ACHSendPIIRequest*", "Rundbb_AlertNotification*", "Rundbb_BatchNotification", "Rundbb_BatchNotification2", "Rundbb_CBRBHubCreatePIIRequest*", "Rundbb_CBRBHubSendPIIRequest*", "Rundbb_CBRCreatePIIRequest*", "Rundbb_CBRSendPIIRequest*", "Rundbb_CoreAuthAging*", "Rundbb_CoreAuthManualAdminMessage*", "Rundbb_CoreAuthRetryAlert*", "Rundbb_CoreIssueRetryAlert*", "Rundbb_DBPD*", "Rundbb_ETNP*", "Rundbb_MCSink*", "Rundbb_MCSource*", "Rundbb_MergeAccounts*", "Rundbb_MSMQ*", "Rundbb_RetailAuthJobs*", "Rundbb_RewardAutoRedeem*", "Rundbb_Rewardnotification*", "Rundbb_TNP*", "Rundbb_UpdateCall*","Rundbb_APJob*","Rundbb_PendingTxn*","Rundbb_RewardPromoDetails*","Rundbb_APIQueue*","Rundbb_CBRManualDF*","Rundbb_BulkCardFileValidator*","Rundbb_IPMSettlement*","Rundbb_BulkSOLDAPICall*","keyedhashpopulator*","Rundbb_BillPayPayment*","Rundbb_LockBox*","Rundbb_ThirdPartyAlerts*","Rundbb_ThirdPartyAlertsCBES*","Rundbb_AccountCreation*","Rundbb_BroadcastMsgAcrossPOD*")
 
-$TasksList = @("Task_*","Task_DbbAppServer_CoreAuth*", "Task_DbbAppServer_CoreIssue*", "Task_DbbAppServer_Services*", "Task_AccountParametersUpdates*", "Task_AccountReinstate*", "Task_ACHBHubCreatePIIRequest*", "Task_ACHBHubSendPIIRequest*", "Task_ACHCreatePIIRequest*", "Task_ACHSendPIIRequest*", "Task_AlertNotification*", "Task_BatchNotification", "Task_BatchNotification2", "Task_CBRBHubCreatePIIRequest*", "Task_CBRBHubSendPIIRequest*", "Task_CBRCreatePIIRequest*", "Task_CBRSendPIIRequest*", "Task_CoreAuthAging*", "Task_CoreAuthManualAdminMessage*", "Task_CoreAuthRetryAlert*", "Task_CoreIssueRetryAlert*", "Task_DBPD*", "Task_ETNP*", "Task_MCSink*", "Task_MCSource*", "Task_MergeAccounts*", "Task_MSMQ*", "Task_RetailAuthJobs*", "Task_RewardAutoRedeem*", "Task_Rewardnotification*", "Task_TNP*", "Task_UpdateCall*", "Task_RewardPromoDetails*", "Task_PendingTxn*", "Task_APJob*" , "Task_RewardPromoDetails*", "Task_APIQueue*" , "Task_CBRManualDF*" , "Task_BulkCardFileValidator*" ,"Task_IPMSettlement*" ,"Task_BulkSOLDAPICall*" ,"Task_keyedhashpopulator*" ,"Task_BillPayPayment*" ,"Task_LockBox*","Task_ThirdPartyAlerts*","Task_ThirdPartyAlertsCBES*" ,"Task_AccountCreation*" , "Amazon Ec2 Launch - Userdata Execution")
+$TasksList = @("Task_*","Task_DbbAppServer_CoreAuth*", "Task_DbbAppServer_CoreIssue*", "Task_DbbAppServer_Services*", "Task_AccountParametersUpdates*", "Task_AccountReinstate*", "Task_ACHBHubCreatePIIRequest*", "Task_ACHBHubSendPIIRequest*", "Task_ACHCreatePIIRequest*", "Task_ACHSendPIIRequest*", "Task_AlertNotification*", "Task_BatchNotification", "Task_BatchNotification2", "Task_CBRBHubCreatePIIRequest*", "Task_CBRBHubSendPIIRequest*", "Task_CBRCreatePIIRequest*", "Task_CBRSendPIIRequest*", "Task_CoreAuthAging*", "Task_CoreAuthManualAdminMessage*", "Task_CoreAuthRetryAlert*", "Task_CoreIssueRetryAlert*", "Task_DBPD*", "Task_ETNP*", "Task_MCSink*", "Task_MCSource*", "Task_MergeAccounts*", "Task_MSMQ*", "Task_RetailAuthJobs*", "Task_RewardAutoRedeem*", "Task_Rewardnotification*", "Task_TNP*", "Task_UpdateCall*", "Task_RewardPromoDetails*", "Task_PendingTxn*", "Task_APJob*" , "Task_RewardPromoDetails*", "Task_APIQueue*" , "Task_CBRManualDF*" , "Task_BulkCardFileValidator*" ,"Task_IPMSettlement*" ,"Task_BulkSOLDAPICall*" ,"Task_keyedhashpopulator*" ,"Task_BillPayPayment*" ,"Task_LockBox*","Task_ThirdPartyAlerts*","Task_ThirdPartyAlertsCBES*" ,"Task_AccountCreation*" ,"Task_BroadcastMsgAcrossPOD*" , "Amazon Ec2 Launch - Userdata Execution")
 
 $WebSiteList = @("CoreIssue", "Services", "CoreCredit", "WCFServer", "WCF", "CoreCardServices", "NetworkManagementAPI")
 
@@ -277,133 +277,32 @@ foreach($Stacks in $StackList){$StacksComboBox.Items.Add($Stacks)}
 
 foreach($Operations in $OperationsList){$OperationsComboBox.Items.Add($Operations)}
 
-function Update-AvailabilityZones {
-    $AZsComboBox.Items.Clear()
-    $discoveredAZs = @()
-
-    # Determine stack letter: Blue -> b, Green -> g, None -> $null
-    $stackCode = $script:EnvironmentStack
-    if (-not $stackCode -and $StacksComboBox.SelectedItem) {
-        $selStack = [string]$StacksComboBox.SelectedItem
-        if ($selStack -eq "Blue") { $stackCode = "b" }
-        elseif ($selStack -eq "Green") { $stackCode = "g" }
-    }
-
-    # Strategy 1: Look for ANY running server in the current environment and stack (e.g. *e1patqab*)
-    # Do NOT restrict to 'tnp' because tnp may be stopped, absent, or not deployed!
-    if ($ShortRegion -and $EnvironmentName -and $stackCode) {
-        try {
-            $namePattern = "*$ShortRegion$EnvironmentName$stackCode*"
-            $rawJson = aws ec2 describe-instances `
-                --query "Reservations[].Instances[].Placement.AvailabilityZone" `
-                --filters "Name=instance-state-name,Values=running" "Name=tag:Name,Values='$namePattern'" `
-                --region $Region 2>$null
-            if ($rawJson) {
-                $parsed = $rawJson | ConvertFrom-Json
-                if ($parsed) {
-                    $discoveredAZs = @($parsed | Where-Object { $_ } | Select-Object -Unique | Sort-Object)
-                }
-            }
-        } catch {}
-    }
-
-    # Strategy 2: Look for ANY running server in the environment across all stacks (e.g. *e1patqa*)
-    if (-not $discoveredAZs -or $discoveredAZs.Count -eq 0) {
-        if ($ShortRegion -and $EnvironmentName) {
-            try {
-                $namePattern = "*$ShortRegion$EnvironmentName*"
-                $rawJson = aws ec2 describe-instances `
-                    --query "Reservations[].Instances[].Placement.AvailabilityZone" `
-                    --filters "Name=instance-state-name,Values=running" "Name=tag:Name,Values='$namePattern'" `
-                    --region $Region 2>$null
-                if ($rawJson) {
-                    $parsed = $rawJson | ConvertFrom-Json
-                    if ($parsed) {
-                        $discoveredAZs = @($parsed | Where-Object { $_ } | Select-Object -Unique | Sort-Object)
-                    }
-                }
-            } catch {}
-        }
-    }
-
-    # Strategy 3: Query by tag:environment
-    if (-not $discoveredAZs -or $discoveredAZs.Count -eq 0) {
-        if ($EnvironmentName) {
-            try {
-                $rawJson = aws ec2 describe-instances `
-                    --query "Reservations[].Instances[].Placement.AvailabilityZone" `
-                    --filters "Name=instance-state-name,Values=running" "Name=tag:environment,Values='$EnvironmentName'" `
-                    --region $Region 2>$null
-                if ($rawJson) {
-                    $parsed = $rawJson | ConvertFrom-Json
-                    if ($parsed) {
-                        $discoveredAZs = @($parsed | Where-Object { $_ } | Select-Object -Unique | Sort-Object)
-                    }
-                }
-            } catch {}
-        }
-    }
-
-    # Strategy 4: Query AWS Describe-Availability-Zones API directly
-    if (-not $discoveredAZs -or $discoveredAZs.Count -eq 0) {
-        try {
-            $rawJson = aws ec2 describe-availability-zones `
-                --region $Region `
-                --query "AvailabilityZones[?State=='available'].ZoneName" `
-                2>$null
-            if ($rawJson) {
-                $parsed = $rawJson | ConvertFrom-Json
-                if ($parsed) {
-                    $filtered = @($parsed | Where-Object { $_ -match '(1a|1b|1c|2a|2b|2c)$' } | Select-Object -Unique | Sort-Object)
-                    if ($filtered.Count -gt 0) {
-                        $discoveredAZs = $filtered
-                    } else {
-                        $discoveredAZs = @($parsed | Select-Object -Unique | Sort-Object)
-                    }
-                }
-            }
-        } catch {}
-    }
-
-    # Strategy 5: Guaranteed regional fallback so the UI is NEVER empty
-    if (-not $discoveredAZs -or $discoveredAZs.Count -eq 0) {
-        if ($Region -match 'west-2') {
-            $discoveredAZs = @("us-west-2a", "us-west-2b", "us-west-2c")
-        } else {
-            $discoveredAZs = @("us-east-1a", "us-east-1b", "us-east-1c")
-        }
-    }
-
-    # Populate the checklist
-    foreach ($az in $discoveredAZs) {
-        if ($az) {
-            $AZsComboBox.Items.Add([string]$az) | Out-Null
-        }
-    }
-}
+#foreach($AZs in $AZsComboBoxList){$AZsComboBox.Items.Add($AZs)}
 
 foreach($ServerTypes in $ServerTypesComboBoxList){$ServerTypesComboBox.Items.Add($ServerTypes)}
-
-# Populate initial AZs on load
-Update-AvailabilityZones
 
 $PODsComboBox.Add_SelectedIndexChanged{
 IF(($PODsComboBox.SelectedIndex -ne "-1") -and ($StacksComboBox.SelectedIndex -ne "-1") -and ($JobsComboBox.SelectedIndex -ne "-1") -and ($ProcessTaskComboBox.SelectedIndex -ne "-1") -and ($AZsComboBox.SelectedIndex -ne "-1") -and ($ServerTypesComboBox.SelectedIndex -ne "-1") -and ($ServerRangeEnd.Value -ne "0"))
 {$SubmitButton.Enabled  = $true}
 else{$SubmitButton.Enabled = $false}
-Update-AvailabilityZones
+
 }
 
 $StacksComboBox.Add_SelectedIndexChanged{
 IF(($PODsComboBox.SelectedIndex -ne "-1") -and ($StacksComboBox.SelectedIndex -ne "-1") -and ($JobsComboBox.SelectedIndex -ne "-1") -and ($ProcessTaskComboBox.SelectedIndex -ne "-1") -and ($AZsComboBox.SelectedIndex -ne "-1") -and ($ServerTypesComboBox.SelectedIndex -ne "-1") -and ($ServerRangeEnd.Value -ne "0"))
 {$SubmitButton.Enabled  = $true}
 else{$SubmitButton.Enabled = $false}
-
+$AZsComboBox.Items.Clear()
+$AZsComboBoxList = $NULL
+#$StacksComboBox.SelectedItem.ToString().ToLower()[0]
 If($StacksComboBox.SelectedItem.ToString() -eq "Blue"){$script:EnvironmentStack = "b"}
 elseif($StacksComboBox.SelectedItem.ToString() -eq "Green"){$script:EnvironmentStack = "g"}
 else{$script:EnvironmentStack = $NULL}
+$script:EnvironmentStack
+$AZsComboBoxList = ((aws ec2 describe-instances --query "Reservations[*].Instances[*].{AvailabilityZone:Placement.AvailabilityZone,IpAddress:PrivateIpAddress,Type:InstanceType,Name:Tags[?Key=='Name']|[0].Value,Status:State.Name}" --filters "Name=instance-state-name,Values=running" "Name=tag:Name,Values='*$AvailabilityZonesDefaultServerType$ShortRegion$EnvironmentName$script:EnvironmentStack*'" "Name=availability-zone,Values='*'" --region $Region | ConvertFrom-Json).AvailabilityZone) | Sort-Object | Get-Unique
+$AZsComboBoxList | Out-Host
+foreach($AZs in $AZsComboBoxList){$AZsComboBox.Items.Add($AZs)}
 
-Update-AvailabilityZones
 }
 
 
